@@ -1,0 +1,57 @@
+/* Trees Visualization styling */
+
+.trees-view {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 24px;
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.empty-tree-placeholder {
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 15px;
+}
+
+.tree-svg {
+  width: 100%;
+}
+
+.tree-edge {
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 2.5;
+  transition: stroke 0.3s;
+}
+
+.tree-node {
+  fill: #1e293b;
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 2.5;
+  transition: all 0.3s ease;
+}
+
+.tree-node.comparing {
+  fill: #ef4444;
+  stroke: #f87171;
+  filter: drop-shadow(0 0 6px rgb(239, 68, 68));
+}
+
+.tree-node.visited {
+  fill: #818cf8;
+  stroke: #c084fc;
+  filter: drop-shadow(0 0 6px rgba(129, 140, 248, 0.6));
+}
+
+.tree-node-label {
+  fill: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+}
