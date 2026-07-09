@@ -1,0 +1,97 @@
+.ide-header{
+
+    height:55px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 20px;
+
+    border-bottom:1px solid #2d2d2d;
+
+    background:#1e1e1e;
+
+    color:white;
+
+}
+
+.header-left,
+.header-center,
+.header-right{
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.header-center{
+
+    flex:1;
+
+    justify-content:center;
+
+}
+
+.language-indicator {
+    font-size: 12px;
+    color: #858585;
+    margin-right: 8px;
+    font-weight: 500;
+}
+
+.language-select{
+
+    background:#252526;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 12px;
+
+    border-radius:5px;
+
+}
+
+.current-file{
+
+    font-size:15px;
+
+    font-weight:500;
+
+}
+
+.run-btn,
+.submit-btn{
+
+    padding:8px 18px;
+
+    border:none;
+
+    cursor:pointer;
+
+    border-radius:5px;
+
+    margin-left:10px;
+
+}
+
+.run-btn{
+
+    background:#238636;
+
+    color:white;
+
+}
+
+.submit-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+}

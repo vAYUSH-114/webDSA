@@ -23,6 +23,7 @@ export default function FormData({ login, toggleMode, onSubmit }) {
                 headers: {
                     'Content-Type': 'application/json',
                 },
+                credentials: 'include',
                 body: JSON.stringify(payload),
             });
 
