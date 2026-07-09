@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import { db } from "../db.js";
 import { users } from "../schema/schema.js";
 import { eq } from "drizzle-orm";
+import { initializeWorkspace } from "./workspaceInitializer.service.js";
 
 export const createUser = async (req, res) => {
     try {
@@ -22,14 +23,24 @@ export const createUser = async (req, res) => {
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        const newUser = await db
-            .insert(users)
-            .values({
-                name,
-                email,
-                passwordHash: hashedPassword,
-            })
-            .returning();
+        let newUser;
+
+        await db.transaction(async (tx) => {
+
+            newUser = await tx
+                .insert(users)
+                .values({
+                    name,
+                    email,
+                    passwordHash: hashedPassword,
+                })
+                .returning();
+
+            const user = newUser[0];
+
+            await initializeWorkspace(tx, user.id);
+
+        });
 
         const token = jwt.sign(
             {

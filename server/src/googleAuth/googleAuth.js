@@ -6,6 +6,11 @@ import { eq } from "drizzle-orm";
 import bcrypt from "bcrypt";
 import crypto from "crypto";
 
+import { createWorkspace } from "../service/workspace.service.js";
+import { createFolderService } from "../service/folder.service.js";
+import { createFileService } from "../service/file.service.js";
+import { initializeWorkspace } from '../service/workspaceInitializer.service.js';
+
 const client = new OAuth2Client(
     process.env.GOOGLE_CLIENT_ID,
     process.env.GOOGLE_CLIENT_SECRET,
@@ -52,17 +57,38 @@ export const googleCallback = async (req, res) => {
         let user = userList[0];
 
         // If user does not exist, register them
+        // if (!user) {
+        //     const randomPassword = crypto.randomBytes(16).toString('hex');
+        //     const passwordHash = await bcrypt.hash(randomPassword, 10);
+
+        //     const insertedUsers = await db.insert(users).values({
+        //         name,
+        //         email,
+        //         passwordHash,
+        //     }).returning();
+        //     user = insertedUsers[0];
+        // }
+
+        //
         if (!user) {
-            const randomPassword = crypto.randomBytes(16).toString('hex');
+            const randomPassword = crypto.randomBytes(16).toString("hex");
             const passwordHash = await bcrypt.hash(randomPassword, 10);
 
-            const insertedUsers = await db.insert(users).values({
-                name,
-                email,
-                passwordHash,
-            }).returning();
-            user = insertedUsers[0];
+            const inseretdUsers = await db.transaction(async (tx) => {
+                const insertedUsers = await tx
+                    .insert(users)
+                    .values({
+                        name,
+                        email,
+                        passwordHash,
+                    }).returning();
+                user = insertedUsers[0];
+                await initializeWorkspace(tx, user.id); // if create files fails everything rollback autometiclay. NO ORPHAN.
+            })
+
+
         }
+        //
 
         // Generate JWT token
         const token = jwt.sign(

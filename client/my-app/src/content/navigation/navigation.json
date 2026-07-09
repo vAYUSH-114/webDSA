@@ -1,0 +1,256 @@
+{
+  "title": "Learn DSA in C++",
+  "language": "C++",
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "basics",
+      "title": "Basics",
+      "icon": "BookOpen",
+      "topics": [
+        {
+          "id": "arrays",
+          "title": "Arrays",
+          "slug": "arrays",
+          "difficulty": "Easy",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "strings",
+          "title": "Strings",
+          "slug": "strings",
+          "difficulty": "Easy",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "matrix",
+          "title": "Matrix",
+          "slug": "matrix",
+          "difficulty": "Easy",
+          "videoUrl": "",
+          "practiceUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "linear-ds",
+      "title": "Linear Data Structures",
+      "icon": "List",
+      "topics": [
+        {
+          "id": "linked-list",
+          "title": "Linked List",
+          "slug": "linked-list",
+          "difficulty": "Easy",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "stack",
+          "title": "Stack",
+          "slug": "stack",
+          "difficulty": "Easy",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "queue",
+          "title": "Queue",
+          "slug": "queue",
+          "difficulty": "Easy",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "deque",
+          "title": "Deque",
+          "slug": "deque",
+          "difficulty": "Medium",
+          "videoUrl": "",
+          "practiceUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "trees",
+      "title": "Trees",
+      "icon": "GitBranch",
+      "topics": [
+        {
+          "id": "binary-tree",
+          "title": "Binary Tree",
+          "slug": "binary-tree",
+          "difficulty": "Medium",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "bst",
+          "title": "Binary Search Tree",
+          "slug": "bst",
+          "difficulty": "Medium",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "heap",
+          "title": "Heap",
+          "slug": "heap",
+          "difficulty": "Medium",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "trie",
+          "title": "Trie",
+          "slug": "trie",
+          "difficulty": "Hard",
+          "videoUrl": "",
+          "practiceUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs",
+      "icon": "Network",
+      "topics": [
+        {
+          "id": "bfs",
+          "title": "Breadth First Search",
+          "slug": "bfs",
+          "difficulty": "Medium",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "dfs",
+          "title": "Depth First Search",
+          "slug": "dfs",
+          "difficulty": "Medium",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "mst",
+          "title": "Minimum Spanning Tree",
+          "slug": "mst",
+          "difficulty": "Hard",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "shortest-path",
+          "title": "Shortest Path",
+          "slug": "shortest-path",
+          "difficulty": "Hard",
+          "videoUrl": "",
+          "practiceUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "title": "Algorithms",
+      "icon": "Cpu",
+      "topics": [
+        {
+          "id": "binary-search",
+          "title": "Binary Search",
+          "slug": "binary-search",
+          "difficulty": "Easy",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "greedy",
+          "title": "Greedy",
+          "slug": "greedy",
+          "difficulty": "Medium",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "backtracking",
+          "title": "Backtracking",
+          "slug": "backtracking",
+          "difficulty": "Hard",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "sliding-window",
+          "title": "Sliding Window",
+          "slug": "sliding-window",
+          "difficulty": "Medium",
+          "videoUrl": "",
+          "practiceUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "dp",
+      "title": "Dynamic Programming",
+      "icon": "Brain",
+      "topics": [
+        {
+          "id": "dynamic-programming",
+          "title": "Dynamic Programming",
+          "slug": "dynamic-programming",
+          "difficulty": "Hard",
+          "videoUrl": "",
+          "practiceUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "title": "Advanced",
+      "icon": "Rocket",
+      "topics": [
+        {
+          "id": "segment-tree",
+          "title": "Segment Tree",
+          "slug": "segment-tree",
+          "difficulty": "Hard",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "fenwick-tree",
+          "title": "Fenwick Tree",
+          "slug": "fenwick-tree",
+          "difficulty": "Hard",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "dsu",
+          "title": "Disjoint Set Union",
+          "slug": "dsu",
+          "difficulty": "Hard",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "sparse-table",
+          "title": "Sparse Table",
+          "slug": "sparse-table",
+          "difficulty": "Hard",
+          "videoUrl": "",
+          "practiceUrl": ""
+        },
+        {
+          "id": "mos-algorithm",
+          "title": "Mo's Algorithm",
+          "slug": "mos-algorithm",
+          "difficulty": "Hard",
+          "videoUrl": "",
+          "practiceUrl": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+========================================================================
+MARKED: DYNAMIC MARKDOWN PARSING IN RECT APPLICATION
+========================================================================
+
+1. OVERVIEW
+-----------
+In this application, "marked" is integrated as a lightweight, high-performance 
+Markdown compiler written in JavaScript. It parses plain-text Markdown (.md)
+files fetched dynamically from the client's public folder and converts them 
+into standard HTML strings. These HTML string representations are then loaded 
+into the React virtual DOM using the "dangerouslySetInnerHTML" property.
+
+2. WHY WE USE IT FOR DYNAMIC CONTENT
+-------------------------------------
+* Zero React-dependency conflicts: Since "marked" is a pure JavaScript module,
+  it does not depend on specific React library versions, preventing dependency
+  resolution errors in environments like React 19.
+* Fast execution: It is optimized for speed, compiling large Markdown files in
+  milliseconds on the client-side.
+* Offline caching friendly: It operates natively on plain strings, meaning 
+  text payloads fetched from server routing or static public streams are immediately
+  representable.
+
+3. KEY FEATURES
+---------------
+* Full Markdown Standard Support: Compiles standard Markdown features like
+  headings (#), blockquotes (>), vertical lists (- / 1.), and bold/italic markup.
+* GitHub Flavored Markdown (GFM): Supports table grids, strikethroughs, and
+  auto-linking by default.
+* HTML Sanitization & Custom Renderers: Allows security-conscious rendering modifications 
+  and custom rendering formats (e.g. adding custom classes or headers programmatically).
+* Speed & Weight: It is extremely small, keeping bundle sizes optimized.
+
+4. CURRENT CONTEXT IMPLEMENTATION
+---------------------------------
+File: src/pages/renderContent.js
+---------------------------------
+* Fetch pulls the plain text stream from `/dsa/${path}`:
+  `const res = await fetch(exactPath);`
+  `const text = await res.text();`
+* Plain text is parsed instantly by marked:
+  `const renderedHtml = marked.parse(content);`
+* React binds the HTML content:
+  `<div dangerouslySetInnerHTML={{ __html: renderedHtml }} />`

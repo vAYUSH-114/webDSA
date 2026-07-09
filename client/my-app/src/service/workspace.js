@@ -1,0 +1,70 @@
+import axios from "axios";
+
+const BASE = "http://localhost:5678";
+
+const api = axios.create({
+    baseURL: BASE,
+    withCredentials: true,
+});
+
+// ─── Workspace ────────────────────────────────────────────────────────────────
+
+export async function getWorkspaceTree() {
+    const { data } = await api.get("/workspace");
+    if (data.success) return data.tree;
+    throw new Error(data.message || "Could not load workspace.");
+}
+
+// ─── Files ────────────────────────────────────────────────────────────────────
+
+export async function getFileDetails(id) {
+    const { data } = await api.get(`/file/${id}`);
+    if (data.success) return data.file;
+    throw new Error(data.message || "Could not load file.");
+}
+
+export async function createFile(payload) {
+    // payload: { folderId, name, extension, language }
+    const { data } = await api.post("/file", payload);
+    if (data.success) return data.file;
+    throw new Error(data.message || "Could not create file.");
+}
+
+export async function renameFile(id, name) {
+    const { data } = await api.patch(`/file/${id}/rename`, { name });
+    if (data.success) return data.file;
+    throw new Error(data.message || "Could not rename file.");
+}
+
+export async function saveFile(id, content) {
+    const { data } = await api.patch(`/file/${id}`, { content });
+    if (data.success) return true;
+    throw new Error(data.message || "Could not save file.");
+}
+
+export async function deleteFile(id) {
+    const { data } = await api.delete(`/file/${id}`);
+    if (data.success) return true;
+    throw new Error(data.message || "Could not delete file.");
+}
+
+// ─── Folders ──────────────────────────────────────────────────────────────────
+
+export async function createFolder(payload) {
+    // payload: { parentFolderId, name }
+    const { data } = await api.post("/folder", payload);
+    if (data.success) return data.folder;
+    throw new Error(data.message || "Could not create folder.");
+}
+
+export async function renameFolder(id, name) {
+    const { data } = await api.patch(`/folder/${id}`, { name });
+    if (data.success) return data.folder;
+    throw new Error(data.message || "Could not rename folder.");
+}
+
+export async function deleteFolder(id) {
+    const { data } = await api.delete(`/folder/${id}`);
+    if (data.success) return true;
+    throw new Error(data.message || "Could not delete folder.");
+}
