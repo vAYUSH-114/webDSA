@@ -1,1 +1,1 @@
-ALTER TABLE "files" ALTER COLUMN "workspace_id" DROP NOT NULL;
+UPDATE "files" SET "workspace_id" = (SELECT "id" FROM "workspaces" LIMIT 1) WHERE "workspace_id" IS NULL;

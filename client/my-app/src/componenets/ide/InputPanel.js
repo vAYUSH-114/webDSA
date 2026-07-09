@@ -1,7 +1,7 @@
 /**
  * InputPanel Component representing the program input terminal console.
  */
-export default function InputPanel() {
+export default function InputPanel({ value, onChange }) {
 
     return (
 
@@ -13,6 +13,8 @@ export default function InputPanel() {
             <textarea 
                 className="panel-textarea" 
                 placeholder="Configure input parameters for your program execution here..."
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
             />
         </div>
 

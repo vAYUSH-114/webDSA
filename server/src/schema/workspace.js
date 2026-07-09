@@ -15,7 +15,8 @@ export const workspaces = pgTable("workspaces", {
         .references(() => users.id, {
             onDelete: "cascade",
         })
-        .notNull(),
+        .notNull()
+        .unique(),
 
     name: text("name").notNull(),
 

@@ -90,6 +90,10 @@ int kruskal(int V, vector<Edge>& edges) {
             if (edgesCount == V - 1) break;
         }
     }
+    
+    if (edgesCount < V - 1) {
+        return -1; // Graph is disconnected, MST cannot be formed
+    }
     return mstWeight;
 }
 ```

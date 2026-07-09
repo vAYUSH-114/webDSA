@@ -7,7 +7,7 @@ import "./Header.css";
  * @param {Object} props
  * @param {Object|null} props.activeFile Metadata details of the active loaded file.
  */
-export default function Header({ activeFile }) {
+export default function Header({ activeFile, onRun, onSubmit }) {
     
     return (
 
@@ -39,11 +39,11 @@ export default function Header({ activeFile }) {
 
             <div className="header-right">
 
-                <button className="run-btn">
+                <button className="run-btn" onClick={onRun}>
                     Run
                 </button>
 
-                <button className="submit-btn">
+                <button className="submit-btn" onClick={onSubmit}>
                     Submit
                 </button>
 

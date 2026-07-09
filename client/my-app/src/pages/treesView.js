@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './treesView.css';
 
 // Node class helper
@@ -20,6 +20,20 @@ export default function TreesView() {
   const [nodesList, setNodesList] = useState([]); // Flat list of nodes for rendering
   const [edgesList, setEdgesList] = useState([]); // Flat list of lines connecting nodes for rendering
   const [isAnimating, setIsAnimating] = useState(false);
+
+  const timeoutsRef = useRef([]);
+  const scheduleTimeout = (fn, delay) => {
+    const id = setTimeout(fn, delay);
+    timeoutsRef.current.push(id);
+    return id;
+  };
+
+  useEffect(() => {
+    return () => {
+      // Clear all scheduled timeouts on unmount
+      timeoutsRef.current.forEach(id => clearTimeout(id));
+    };
+  }, []);
 
   // Insert a value into the BST
   const handleInsert = (e) => {
@@ -106,7 +120,7 @@ export default function TreesView() {
     
     for (let i = 0; i < steps.length; i++) {
       const step = steps[i];
-      setTimeout(() => {
+      scheduleTimeout(() => {
         if (step.type === 'compare') {
           setNodesList(currentVisualNodes.map(n => 
             `${n.x}-${n.y}` === step.id ? { ...n, state: 'comparing' } : n
@@ -144,7 +158,7 @@ export default function TreesView() {
     let delay = 0;
     for (let i = 0; i < traversalOrder.length; i++) {
       const nodeKey = `${traversalOrder[i].x}-${traversalOrder[i].y}`;
-      setTimeout(() => {
+      scheduleTimeout(() => {
         setNodesList(prev => prev.map(n => 
           `${n.x}-${n.y}` === nodeKey ? { ...n, state: 'visited' } : n
         ));
@@ -230,9 +244,9 @@ export default function TreesView() {
         ) : (
           <svg width="650" height="350" className="tree-svg">
             {/* Draw Edges */}
-            {edgesList.map((edge, idx) => (
+            {edgesList.map((edge) => (
               <line 
-                key={idx}
+                key={`${edge.x1}-${edge.y1}-${edge.x2}-${edge.y2}`}
                 x1={edge.x1}
                 y1={edge.y1}
                 x2={edge.x2}
@@ -242,13 +256,13 @@ export default function TreesView() {
             ))}
 
             {/* Draw Nodes */}
-            {nodesList.map((node, idx) => {
+            {nodesList.map((node) => {
               let nodeClass = 'tree-node';
               if (node.state === 'comparing') nodeClass = 'tree-node comparing';
               else if (node.state === 'visited') nodeClass = 'tree-node visited';
               
               return (
-                <g key={idx}>
+                <g key={`${node.x}-${node.y}`}>
                   <circle 
                     cx={node.x}
                     cy={node.y}

@@ -36,6 +36,7 @@ Length 8: [-----------------------------]
 #include <vector>
 #include <cmath>
 #include <algorithm>
+#include <stdexcept>
 
 using namespace std;
 
@@ -46,6 +47,10 @@ class SparseTable {
 public:
     SparseTable(const vector<int>& arr) {
         int n = arr.size();
+        // if n==0 you cannot use log then thats why
+        if (n == 0) {
+            throw invalid_argument("SparseTable requires a non-empty array");
+        }
         int maxLog = log2(n) + 1;
         st.assign(n, vector<int>(maxLog));
         lg.assign(n + 1, 0);

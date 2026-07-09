@@ -17,6 +17,21 @@ export default function GraphsView() {
   const [mouseIsPressed, setMouseIsPressed] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
 
+  // Track every setTimeout ID so we can cancel them all on unmount
+  const timeoutsRef = useRef([]);
+  const scheduleTimeout = (fn, delay) => {
+    const id = setTimeout(fn, delay);
+    timeoutsRef.current.push(id);
+    return id;
+  };
+
+  // Cancel pending animation timers when the component is removed from the DOM
+  useEffect(() => {
+    return () => {
+      timeoutsRef.current.forEach(id => clearTimeout(id));
+    };
+  }, []);
+
   // BFS / DFS Node-Edge Graph state
   const [graphNodes, setGraphNodes] = useState([
     { id: 1, label: 'A', x: 100, y: 150, state: 'normal' },
@@ -82,7 +97,7 @@ export default function GraphsView() {
   };
 
   const getNewGridWithWallToggled = (grid, row, col) => {
-    const newGrid = grid.slice();
+    const newGrid = grid.map(r => r.slice());
     const node = newGrid[row][col];
     if (!node.isStart && !node.isFinish) {
       const newNode = {
@@ -99,16 +114,16 @@ export default function GraphsView() {
     setIsAnimating(true);
     for (let i = 0; i <= visitedNodesInOrder.length; i++) {
       if (i === visitedNodesInOrder.length) {
-        setTimeout(() => {
+        scheduleTimeout(() => {
           animateShortestPath(nodesInShortestPathOrder);
         }, 15 * i);
         return;
       }
-      setTimeout(() => {
+      scheduleTimeout(() => {
         const node = visitedNodesInOrder[i];
         if (!node.isStart && !node.isFinish) {
-          document.getElementById(`node-${node.row}-${node.col}`).className =
-            'grid-node node-visited';
+          const el = document.getElementById(`node-${node.row}-${node.col}`);
+          if (el) el.className = 'grid-node node-visited';
         }
       }, 15 * i);
     }
@@ -116,11 +131,11 @@ export default function GraphsView() {
 
   const animateShortestPath = (nodesInShortestPathOrder) => {
     for (let i = 0; i < nodesInShortestPathOrder.length; i++) {
-      setTimeout(() => {
+      scheduleTimeout(() => {
         const node = nodesInShortestPathOrder[i];
         if (!node.isStart && !node.isFinish) {
-          document.getElementById(`node-${node.row}-${node.col}`).className =
-            'grid-node node-shortest-path';
+          const el = document.getElementById(`node-${node.row}-${node.col}`);
+          if (el) el.className = 'grid-node node-shortest-path';
         }
         if (i === nodesInShortestPathOrder.length - 1) {
           setIsAnimating(false);
@@ -134,12 +149,12 @@ export default function GraphsView() {
     // Reset visuals before running afresh
     clearVisuals();
 
-    setTimeout(() => {
+    scheduleTimeout(() => {
       // Re-fetch start & finish references on the current grid
       const gridCopy = grid.map(row => row.map(node => ({ ...node, distance: Infinity, isVisited: false, previousNode: null })));
       const startNode = gridCopy[START_NODE_ROW][START_NODE_COL];
       const finishNode = gridCopy[FINISH_NODE_ROW][FINISH_NODE_COL];
-      
+
       const visitedNodesInOrder = dijkstra(gridCopy, startNode, finishNode);
       const nodesInShortestPathOrder = getNodesInShortestPathOrder(finishNode);
       animateDijkstra(visitedNodesInOrder, nodesInShortestPathOrder);
@@ -192,7 +207,7 @@ export default function GraphsView() {
 
     const nodesMap = graphNodes.map(n => n.id);
     const edgesMap = graphEdges.map(e => ({ source: e.source, target: e.target }));
-    
+
     let anims = [];
     if (traversalType === 'bfs') {
       anims = getBfsAnimations(nodesMap, edgesMap, 1);
@@ -203,15 +218,15 @@ export default function GraphsView() {
     let delay = 0;
     for (let i = 0; i < anims.length; i++) {
       const step = anims[i];
-      setTimeout(() => {
+      scheduleTimeout(() => {
         if (step.type === 'node-visited') {
           // Highlight Node
           setGraphNodes(prev => prev.map(n => n.id === step.id ? { ...n, state: 'visited' } : n));
         } else if (step.type === 'edge-traversed') {
           // Highlight Edge
-          setGraphEdges(prev => prev.map(e => 
-            (e.source === step.source && e.target === step.target) || 
-            (e.source === step.target && e.target === step.source)
+          setGraphEdges(prev => prev.map(e =>
+            (e.source === step.source && e.target === step.target) ||
+              (e.source === step.target && e.target === step.source)
               ? { ...e, state: 'visited' }
               : e
           ));
@@ -228,16 +243,22 @@ export default function GraphsView() {
   return (
     <div className="graphs-view">
       <div className="tab-header">
-        <button 
+        <button
           className={`tab-btn ${activeTab === 'dijkstra' ? 'active' : ''}`}
-          onClick={() => { resetGraph(); resetDijkstraGrid(); setActiveTab('dijkstra'); }}
+          onClick={() => {
+            if (activeTab !== 'dijkstra') { resetGraph(); resetDijkstraGrid(); }
+            setActiveTab('dijkstra');
+          }}
           disabled={isAnimating}
         >
           Grid Pathfinding (Dijkstra's)
         </button>
-        <button 
+        <button
           className={`tab-btn ${activeTab === 'graph' ? 'active' : ''}`}
-          onClick={() => { resetGraph(); resetDijkstraGrid(); setActiveTab('graph'); }}
+          onClick={() => {
+            if (activeTab !== 'graph') { resetGraph(); resetDijkstraGrid(); }
+            setActiveTab('graph');
+          }}
           disabled={isAnimating}
         >
           Node Graph Traversal (BFS & DFS)
@@ -266,7 +287,7 @@ export default function GraphsView() {
             </div>
           </div>
 
-          <div 
+          <div
             className="grid-board"
             onMouseLeave={handleMouseUp}
           >
@@ -280,7 +301,7 @@ export default function GraphsView() {
                   else if (isWall) nodeClass = 'node-wall';
 
                   return (
-                    <div 
+                    <div
                       key={cIdx}
                       id={`node-${node.row}-${node.col}`}
                       className={`grid-node ${nodeClass}`}
@@ -322,7 +343,7 @@ export default function GraphsView() {
 
                 const edgeClass = edge.state === 'visited' ? 'edge visited' : 'edge';
                 return (
-                  <line 
+                  <line
                     key={idx}
                     x1={sNode.x}
                     y1={sNode.y}
@@ -339,13 +360,13 @@ export default function GraphsView() {
                 if (node.state === 'visited') nodeClass = 'circle-node visited';
                 return (
                   <g key={node.id} className="node-group">
-                    <circle 
+                    <circle
                       cx={node.x}
                       cy={node.y}
                       r="22"
                       className={nodeClass}
                     />
-                    <text 
+                    <text
                       x={node.x}
                       y={node.y + 5}
                       className="node-label"

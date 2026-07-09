@@ -11,11 +11,7 @@ import { getFileDetails } from "../../service/workspace";
  * @param {string|number|null} props.selectedFile The ID of the currently selected file.
  * @param {Function} props.onFileLoaded Callback triggered when the active file details resolve.
  */
-export default function CodeEditor({ selectedFile, onFileLoaded }) {
-    // useState Hook: Used here to control the editor value.
-    // Monaco needs to reflect custom edits in real time and switch values when new files load.
-    const [code, setCode] = useState("");
-    
+export default function CodeEditor({ selectedFile, onFileLoaded, code, onChange, onSave }) {
     // useState Hook: Stores metadata about the file (like name, language, extension).
     // This allows Monaco to configure dynamic syntax highlighting based on files' standard languages.
     const [fileInfo, setFileInfo] = useState(null);
@@ -26,12 +22,24 @@ export default function CodeEditor({ selectedFile, onFileLoaded }) {
     // useState Hook: Captures API failure states to display clean error UI.
     const [error, setError] = useState(null);
 
+    // Ctrl+S Key listener to trigger save
+    useEffect(() => {
+        const handleKeyDown = (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                if (onSave) onSave();
+            }
+        };
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [onSave]);
+
     // useEffect Hook: Watches updates to selectedFile. 
     // Triggers and resolves a call to GET /file/:id every time another file is clicked in the explorer.
     useEffect(() => {
         if (!selectedFile) {
             setFileInfo(null);
-            setCode("");
+            onChange("");
             if (onFileLoaded) onFileLoaded(null);
             return;
         }
@@ -48,7 +56,7 @@ export default function CodeEditor({ selectedFile, onFileLoaded }) {
                 const fileData = await getFileDetails(selectedFile);
                 if (isMounted) {
                     setFileInfo(fileData);
-                    setCode(fileData.content || "");
+                    onChange(fileData.content || "");
                     // Notify upper container of successful retrieval
                     if (onFileLoaded) onFileLoaded(fileData);
                 }
@@ -71,7 +79,7 @@ export default function CodeEditor({ selectedFile, onFileLoaded }) {
         return () => {
             isMounted = false;
         };
-    }, [selectedFile, onFileLoaded]);
+    }, [selectedFile, onFileLoaded, onChange]);
 
     // Handle initial loading states
     if (loading) {
@@ -102,7 +110,7 @@ export default function CodeEditor({ selectedFile, onFileLoaded }) {
 
     // Handle Editor value synchronization callback
     const handleEditorChange = (value) => {
-        setCode(value || "");
+        onChange(value || "");
     };
 
     return (

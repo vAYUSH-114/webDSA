@@ -1,7 +1,7 @@
 /**
  * OutputPanel Component representing the terminal execution console display.
  */
-export default function OutputPanel() {
+export default function OutputPanel({ value }) {
 
     return (
 
@@ -14,6 +14,7 @@ export default function OutputPanel() {
                 className="panel-textarea output" 
                 readOnly
                 placeholder="Compilation and run output transcripts will render here..."
+                value={value}
             />
         </div>
 
