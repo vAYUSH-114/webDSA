@@ -1,0 +1,240 @@
+/* Graphs & Pathfinding Visuals styling */
+
+.graphs-view {
+  max-width: 1050px;
+  margin: 40px auto;
+  padding: 24px;
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.tab-header {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 16px;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #94a3b8;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+}
+
+.tab-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.tab-btn.active {
+  color: #818cf8;
+  background-color: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.panel-controls {
+  margin-bottom: 24px;
+  text-align: left;
+  background: rgba(15, 23, 42, 0.4);
+  padding: 20px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.panel-controls h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  color: #ffffff;
+}
+
+.controls-help {
+  font-size: 14px;
+  color: #94a3b8;
+  margin: 0 0 16px 0;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* Grid Legend keys */
+.grid-legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding-top: 14px;
+}
+
+.leg-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.leg-box {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.leg-box.start { background-color: #10b981; }
+.leg-box.finish { background-color: #ef4444; }
+.leg-box.wall { background-color: #111827; }
+.leg-box.visited { background-color: rgba(0, 190, 218, 0.75); }
+.leg-box.path { background-color: #fbbf24; }
+
+/* Grid Board UI Layout styling */
+.grid-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.3);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  user-select: none;
+  overflow-x: auto;
+}
+
+.grid-row {
+  display: flex;
+}
+
+.grid-node {
+  width: 22px;
+  height: 22px;
+  outline: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background-color 0.15s ease;
+  cursor: crosshair;
+}
+
+.node-start {
+  background-color: #10b981 !important;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+  border-radius: 4px;
+}
+
+.node-finish {
+  background-color: #ef4444 !important;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+  border-radius: 4px;
+}
+
+.node-wall {
+  background-color: #111827;
+  border-color: #1f2937;
+}
+
+/* Visited Cells Animations */
+.node-visited {
+  animation: visitedAnimation 1.5s alternate ease-out forwards;
+}
+
+/* Shortest Path highlight animation */
+.node-shortest-path {
+  animation: shortestPathAnimation 0.8s ease-out forwards;
+}
+
+@keyframes visitedAnimation {
+  0% {
+    transform: scale(0.3);
+    background-color: rgba(0, 0, 66, 0.75);
+    border-radius: 100%;
+  }
+
+  50% {
+    background-color: rgba(17, 104, 217, 0.75);
+  }
+
+  75% {
+    background-color: rgba(0, 217, 159, 0.75);
+  }
+
+  100% {
+    transform: scale(1);
+    background-color: rgba(0, 190, 218, 0.75);
+  }
+}
+
+@keyframes shortestPathAnimation {
+  0% {
+    transform: scale(0.6);
+    background-color: #f59e0b;
+  }
+  50% {
+    background-color: #f59e0b;
+  }
+  100% {
+    transform: scale(1);
+    background-color: #fbbf24;
+    box-shadow: 0 0 6px rgba(251, 191, 36, 0.4);
+  }
+}
+
+/* Node Graph traversals styling */
+.svg-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.3);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.graph-svg {
+  background-color: transparent;
+}
+
+.edge {
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 3;
+  transition: stroke 0.3s;
+}
+
+.edge.visited {
+  stroke: #818cf8;
+  stroke-width: 4;
+}
+
+.circle-node {
+  fill: #1e293b;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 2.5;
+  transition: all 0.3s ease;
+}
+
+.circle-node.visited {
+  fill: #818cf8;
+  stroke: #c084fc;
+  filter: drop-shadow(0 0 6px rgba(129, 140, 248, 0.6));
+}
+
+.node-label {
+  fill: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.node-group {
+  cursor: pointer;
+}
