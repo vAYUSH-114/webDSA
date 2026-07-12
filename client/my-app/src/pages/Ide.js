@@ -4,7 +4,7 @@ import Sidebar from "../componenets/ide/Sidebar";
 import CodeEditor from "../componenets/ide/CodeEditor";
 import InputPanel from "../componenets/ide/InputPanel";
 import OutputPanel from "../componenets/ide/OutputPanel";
-import { saveFile } from "../service/workspace";
+import { runService, saveFile } from "../service/workspace";
 import "./ide.css";
 
 export default function Ide() {
@@ -67,12 +67,17 @@ export default function Ide() {
         }
     };
 
-    const handleRun = () => {
+    const handleRun = async () => {
         if (!activeFile) {
             setOutput("Please open a file to run code.");
             return;
         }
-        setOutput(`[Compiling ${activeFile.name}.${activeFile.extension}...]\n[Running execution...]\n\nOutput:\nHello World! Successfully executed ${activeFile.language} program.`);
+        const { stdout, stderr, exitCode } = await runService(activeFile.language, code, input);
+        if (exitCode === 0) {
+            setOutput(stdout);
+        } else {
+            setOutput(stderr);
+        }
     };
 
     const handleSubmit = () => {

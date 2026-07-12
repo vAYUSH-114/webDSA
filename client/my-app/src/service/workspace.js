@@ -68,3 +68,11 @@ export async function deleteFolder(id) {
     if (data.success) return true;
     throw new Error(data.message || "Could not delete folder.");
 }
+
+// run service
+
+export async function runService(lang, code, stdin) {
+    const { data } = await api.post("/run", { lang, code, stdin });
+    if (data.success) return data.result;
+    throw new Error(data.message || "Could not run code.");
+}
