@@ -4,7 +4,8 @@ import Sidebar from "../componenets/ide/Sidebar";
 import CodeEditor from "../componenets/ide/CodeEditor";
 import InputPanel from "../componenets/ide/InputPanel";
 import OutputPanel from "../componenets/ide/OutputPanel";
-import { runService, saveFile } from "../service/workspace";
+import { reviewCode, runService, saveFile } from "../service/workspace";
+import AiReview from "../componenets/ide/AiReview";
 import "./ide.css";
 
 export default function Ide() {
@@ -78,6 +79,8 @@ export default function Ide() {
         } else {
             setOutput(stderr);
         }
+
+        await handleReview(stdout, stderr, exitCode);
     };
 
     const handleSubmit = () => {
@@ -91,7 +94,22 @@ export default function Ide() {
     function triggerRefresh() {
         setRefreshKey(k => k + 1);
     }
-
+    const [review, setReview] = useState(null);
+    const [reviewLoading, setReviewLoading] = useState(false);
+    async function handleReview(stdout, stderr, exitCode) {
+        if (!activeFile) return;
+        setReviewLoading(true);
+        setReview(null);
+        try {
+            const response = await reviewCode(code, activeFile.language, exitCode, stdout, stderr);
+            setReview(response);
+        } catch (e) {
+            console.error("Review failed:", e);
+            setReview(null);
+        } finally {
+            setReviewLoading(false);
+        }
+    }
     return (
         <div className="ide-container">
             <Header activeFile={activeFile} onRun={handleRun} onSubmit={handleSubmit} />
@@ -117,6 +135,7 @@ export default function Ide() {
                 <InputPanel value={input} onChange={setInput} />
                 <OutputPanel value={output} />
             </div>
+            <AiReview review={review} loading={reviewLoading} />
         </div>
     );
 }

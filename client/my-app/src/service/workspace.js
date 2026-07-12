@@ -76,3 +76,15 @@ export async function runService(lang, code, stdin) {
     if (data.success) return data.result;
     throw new Error(data.message || "Could not run code.");
 }
+
+// code,
+//   language,
+//   status,
+//   stdout,
+//   stderr
+
+export async function reviewCode(code, language, exitCode, stdout, stderr) {
+    const { data } = await api.post("/ai/review", { code, language, exitCode, stdout, stderr });
+    if (data.success) return data.review;
+    throw new Error(data.message || "Could not review code.");
+}
