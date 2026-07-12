@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { marked } from "marked";
+import DOMPurify from "dompurify";
 import navigation from "../content/navigation/navigation.json";
 import "./renderContent.css";
 
@@ -14,7 +15,10 @@ export default function RenderContent() {
     const [activeSection, setActiveSection] = useState("basics");
     const [activeTopic, setActiveTopic] = useState("arrays");
 
+    const latestRequestIdRef = useRef(0);
+
     async function handleFetchingData(path) {
+        const requestId = ++latestRequestIdRef.current;
         try {
             const exactPath = `/dsa/${path}`;
             const res = await fetch(exactPath);
@@ -22,10 +26,14 @@ export default function RenderContent() {
                 throw new Error(`Failed to fetch markdown at ${exactPath}`);
             }
             const text = await res.text();
-            setContent(text);
+            if (requestId === latestRequestIdRef.current) {
+                setContent(text);
+            }
         } catch (error) {
             console.error(error);
-            setContent("# Error\nFailed to load content. Please make sure the path is correct.");
+            if (requestId === latestRequestIdRef.current) {
+                setContent("# Error\nFailed to load content. Please make sure the path is correct.");
+            }
         }
     }
 
@@ -48,7 +56,9 @@ export default function RenderContent() {
     }
 
     // Convert markdown content to HTML string using marked.parse
-    const renderedHtml = content ? marked.parse(content) : "<p style='color: var(--text-secondary)'>Loading...</p>";
+    const renderedHtml = content 
+        ? DOMPurify.sanitize(marked.parse(content)) 
+        : "<p style='color: var(--text-secondary)'>Loading...</p>";
 
     return (
         <div className="learn-main-container">

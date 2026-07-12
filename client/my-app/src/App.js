@@ -8,6 +8,7 @@ import TreesView from './pages/treesView.js';
 import { Routes, Route } from 'react-router-dom';
 import RenderContent from './pages/renderContent.js';
 import Ide from './pages/Ide.js';
+import ProtectedRoute from './middleware/authenticate.js';
 export default function App() {
   return (
     <>
@@ -20,7 +21,7 @@ export default function App() {
         <Route path="/graphs" element={<GraphsView />} />
         <Route path="/trees" element={<TreesView />} />
         <Route path="/learn" element={<RenderContent />} />
-        <Route path="/ide" element={<Ide />} />
+        <Route path="/ide" element={<ProtectedRoute><Ide /></ProtectedRoute>} />
       </Routes>
     </>
   );

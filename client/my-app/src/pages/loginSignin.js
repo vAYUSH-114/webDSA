@@ -2,8 +2,12 @@ import React, { useState, useEffect } from 'react';
 import '../App.css';
 import FormData from '../componenets/formData.js';
 import { useAppContext } from '../service/contextProvider.js';
+import { useNavigate } from "react-router-dom";
+
 
 function LoginSignin() {
+    const navigate = useNavigate();
+
     const [isLogin, setIsLogin] = useState(false);
     const { user, setUser } = useAppContext();
     const [checkingAuth, setCheckingAuth] = useState(true);
@@ -42,6 +46,7 @@ function LoginSignin() {
                 method: "POST",
                 credentials: "include"
             });
+            navigate("/login");
         } catch (err) {
             console.error("Logout failed:", err);
         }

@@ -7,8 +7,13 @@ import "./Header.css";
  * @param {Object} props
  * @param {Object|null} props.activeFile Metadata details of the active loaded file.
  */
-export default function Header({ activeFile }) {
-    
+export default function Header({ activeFile, onRun, onSubmit }) {
+    const programingLanguages = ["cpp", "c", "py", "python", "java"];
+
+    const isProgrammingLanguage =
+        programingLanguages.includes(activeFile?.language);
+
+
     return (
 
         <header className="ide-header">
@@ -16,9 +21,9 @@ export default function Header({ activeFile }) {
             <div className="header-left">
 
                 <span className="language-indicator">Language: </span>
-                <select 
-                    className="language-select" 
-                    value={activeFile?.language || "cpp"} 
+                <select
+                    className="language-select"
+                    value={activeFile?.language || "cpp"}
                     disabled
                 >
                     <option value="cpp">C++</option>
@@ -26,7 +31,7 @@ export default function Header({ activeFile }) {
                     <option value="java">Java</option>
                     <option value="javascript">JavaScript</option>
                 </select>
-
+                
             </div>
 
             <div className="header-center">
@@ -39,13 +44,13 @@ export default function Header({ activeFile }) {
 
             <div className="header-right">
 
-                <button className="run-btn">
+                {isProgrammingLanguage && (<button className="run-btn" onClick={onRun}>
                     Run
-                </button>
+                </button>)}
 
-                <button className="submit-btn">
+                {/* <button className="submit-btn" onClick={onSubmit}>
                     Submit
-                </button>
+                </button> */}
 
             </div>
 

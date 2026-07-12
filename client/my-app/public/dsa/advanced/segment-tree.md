@@ -76,6 +76,9 @@ class SegmentTree {
 public:
     SegmentTree(const vector<int>& arr) {
         n = arr.size();
+        if (n == 0) {
+            throw invalid_argument("SegmentTree requires a non-empty array");
+        }
         tree.resize(4 * n, 0);
         build(arr, 1, 0, n - 1);
     }

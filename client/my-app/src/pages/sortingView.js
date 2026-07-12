@@ -31,6 +31,20 @@ export default function SortingView() {
     generateNewArray();
   }, []);
 
+  const timeoutsRef = useRef([]);
+
+  const scheduleTimeout = (fn, delay) => {
+    const id = setTimeout(fn, delay);
+    timeoutsRef.current.push(id);
+    return id;
+  };
+
+  useEffect(() => {
+    return () => {
+      timeoutsRef.current.forEach(id => clearTimeout(id));
+    };
+  }, []);
+
   const handleSort = () => {
     if (isSorting) return;
     setIsSorting(true);
@@ -50,7 +64,7 @@ export default function SortingView() {
   };
 
   const animate = (animations) => {
-    const bars = containerRef.current.getElementsByClassName('array-bar');
+    const bars = containerRef.current?.getElementsByClassName('array-bar') || [];
     let delay = 0;
 
     for (let i = 0; i < animations.length; i++) {
@@ -58,7 +72,7 @@ export default function SortingView() {
       const isOverwrite = animations[i].type === 'overwrite';
       const isSwap = animations[i].type === 'swap';
 
-      setTimeout(() => {
+      scheduleTimeout(() => {
         if (isCompareOrRevert) {
           const [barOneIdx, barTwoIdx] = animations[i].indices;
           const color = animations[i].type === 'compare' ? '#ef4444' : '#6366f1'; // Red for comparisons, Indigo otherwise
@@ -85,7 +99,7 @@ export default function SortingView() {
 
         // On last animation, change color of all bars to show completion
         if (i === animations.length - 1) {
-          setTimeout(() => {
+          scheduleTimeout(() => {
             for (let k = 0; k < bars.length; k++) {
               bars[k].style.backgroundColor = '#10b981'; // Emerald/Green completed
             }

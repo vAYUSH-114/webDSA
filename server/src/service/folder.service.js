@@ -15,6 +15,13 @@ export async function getFolderService(workspaceId) {
         .where(eq(folders.workspaceId, workspaceId));
 }
 
+export async function getFolderByIdService(folderId) {
+    const [folder] = await db.select()
+        .from(folders)
+        .where(eq(folders.id, folderId));
+    return folder;
+}
+
 export async function renameFolderService(folderId, name) {
     const [folder] = await db
         .update(folders)
@@ -25,5 +32,5 @@ export async function renameFolderService(folderId, name) {
 }
 
 export async function deleteFolderService(folderId) {
-    await db.delete(folders).where(eq(folderId, folders.folderId));
+    await db.delete(folders).where(eq(folders.id, folderId));
 }
