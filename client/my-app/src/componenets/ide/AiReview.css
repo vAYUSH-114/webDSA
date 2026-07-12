@@ -1,0 +1,136 @@
+/* ─── AI Review Panel ─────────────────────────────────────────────────── */
+
+.ai-review-panel {
+    background: #181818;
+    border-top: 1px solid #2d2d2d;
+    display: flex;
+    flex-direction: column;
+    height: 320px;          /* fixed visible height — body scrolls inside */
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ── Header bar (matches .panel-header in ide.css) ── */
+.ai-review-header {
+    height: 30px;
+    background: #181818;
+    border-bottom: 1px solid #2d2d2d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #858585;
+    letter-spacing: 0.5px;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.ai-review-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ai-review-badge {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    background: #2d2d2d;
+    color: #858585;
+}
+
+.ai-review-badge.analysis   { background: #1e3a5f; color: #4fc3f7; }
+.ai-review-badge.compile_error  { background: #3a1e1e; color: #f47171; }
+.ai-review-badge.runtime_error  { background: #3a2d1e; color: #f4a261; }
+
+/* ── Scrollable body ── */
+.ai-review-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ai-review-body::-webkit-scrollbar { width: 6px; }
+.ai-review-body::-webkit-scrollbar-track { background: #181818; }
+.ai-review-body::-webkit-scrollbar-thumb { background: #2d2d2d; border-radius: 3px; }
+
+/* ── Individual fields ── */
+.ai-review-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ai-review-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #6b7a8d;
+    margin-bottom: 2px;
+}
+
+.ai-review-value {
+    font-size: 13.5px;
+    color: #c5cdd9;
+    line-height: 1.65;
+}
+
+.ai-review-value.mono {
+    font-family: 'Fira Code', 'Courier New', Courier, monospace;
+    font-size: 13px;
+    color: #61afef;
+}
+
+.ai-review-value.error {
+    color: #f47171;
+}
+
+.ai-review-value.warn {
+    color: #f4a261;
+}
+
+/* ── Divider ── */
+.ai-review-divider {
+    height: 1px;
+    background: #2d2d2d;
+    flex-shrink: 0;
+}
+
+/* ── Complexity row ── */
+.ai-review-complexity-row {
+    display: flex;
+    gap: 40px;
+}
+
+/* ── Loader state ── */
+.ai-review-loader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 20px;
+    font-size: 13.5px;
+    color: #6b7a8d;
+}
+
+.ai-review-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #2d2d2d;
+    border-top-color: #4fc3f7;
+    border-radius: 50%;
+    animation: ai-spin 0.75s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes ai-spin {
+    to { transform: rotate(360deg); }
+}
