@@ -4,12 +4,11 @@ import { db } from "../db.js";
 import { users } from "../schema/schema.js";
 import { eq } from "drizzle-orm";
 import { initializeWorkspace } from "./workspaceInitializer.service.js";
-
+// import { sendOtp } from "./otpAuth.service.js";
 export const createUser = async (req, res) => {
     try {
 
         const { name, email, password } = req.body;
-
         const exist = await db
             .select()
             .from(users)

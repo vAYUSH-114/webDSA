@@ -1,0 +1,105 @@
+{
+  "topic": "problem sheet",
+  "section": [
+    {
+      "id": "arrays",
+      "topic": "Array"
+    },
+    {
+      "id": "strings",
+      "topic": "String"
+    },
+    {
+      "id": "matrix",
+      "topic": "Matrix"
+    },
+    {
+      "id": "binary-search",
+      "topic": "Binary Search"
+    },
+    {
+      "id": "linked-list",
+      "topic": "Linked List"
+    },
+    {
+      "id": "stack",
+      "topic": "Stack"
+    },
+    {
+      "id": "queue",
+      "topic": "Queue"
+    },
+    {
+      "id": "deque",
+      "topic": "Deque"
+    },
+    {
+      "id": "sliding-window",
+      "topic": "Sliding Window"
+    },
+    {
+      "id": "greedy",
+      "topic": "Greedy"
+    },
+    {
+      "id": "backtracking",
+      "topic": "Backtracking"
+    },
+    {
+      "id": "binary-tree",
+      "topic": "Binary Tree"
+    },
+    {
+      "id": "bst",
+      "topic": "Binary Search Tree"
+    },
+    {
+      "id": "heap",
+      "topic": "Heap / Priority Queue"
+    },
+    {
+      "id": "trie",
+      "topic": "Trie"
+    },
+    {
+      "id": "dsu",
+      "topic": "Disjoint Set Union (DSU)"
+    },
+    {
+      "id": "bfs",
+      "topic": "Breadth First Search (BFS)"
+    },
+    {
+      "id": "dfs",
+      "topic": "Depth First Search (DFS)"
+    },
+    {
+      "id": "mst",
+      "topic": "Minimum Spanning Tree (MST)"
+    },
+    {
+      "id": "shortest-path",
+      "topic": "Shortest Path Algorithms"
+    },
+    {
+      "id": "dynamic-programming",
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "segment-tree",
+      "topic": "Segment Tree"
+    },
+    {
+      "id": "fenwick-tree",
+      "topic": "Fenwick Tree"
+    },
+    {
+      "id": "sparse-table",
+      "topic": "Sparse Table"
+    },
+    {
+      "id": "mos-algorithm",
+      "topic": "Mo's Algorithm"
+    }
+  ]
+}

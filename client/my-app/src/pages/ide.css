@@ -27,6 +27,22 @@
     background: #181818;
     border-top: 1px solid #2d2d2d;
     box-sizing: border-box;
+    position: relative;
+}
+
+.panel-resizer {
+    position: absolute;
+    top: -4px;
+    left: 0;
+    right: 0;
+    height: 8px;
+    cursor: ns-resize;
+    z-index: 100;
+    transition: background 0.15s ease;
+}
+
+.panel-resizer:hover {
+    background: rgba(99, 102, 241, 0.4);
 }
 
 .input-panel,

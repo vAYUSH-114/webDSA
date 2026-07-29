@@ -5,22 +5,8 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1783512261626,
-      "tag": "0000_busy_mordo",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1783522598388,
-      "tag": "0001_dark_wolfsbane",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1783522910189,
-      "tag": "0002_gigantic_molten_man",
+      "when": 1784044059797,
+      "tag": "0000_windy_chat",
       "breakpoints": true
     }
   ]

@@ -9,6 +9,8 @@ import { Routes, Route } from 'react-router-dom';
 import RenderContent from './pages/renderContent.js';
 import Ide from './pages/Ide.js';
 import ProtectedRoute from './middleware/authenticate.js';
+import { RenderSheet } from './pages/chainSheet.js';
+import { OtpComponent } from './componenets/otp.js';
 export default function App() {
   return (
     <>
@@ -17,11 +19,14 @@ export default function App() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/login" element={<LoginSignin />} />
+        <Route path="/register" element={<LoginSignin />} />
+        <Route path="/register/otp" element={<OtpComponent />} />
         <Route path="/sorting" element={<SortingView />} />
         <Route path="/graphs" element={<GraphsView />} />
         <Route path="/trees" element={<TreesView />} />
         <Route path="/learn" element={<RenderContent />} />
         <Route path="/ide" element={<ProtectedRoute><Ide /></ProtectedRoute>} />
+        <Route path="/chainSheet" element={<ProtectedRoute><RenderSheet /></ProtectedRoute>} />
       </Routes>
     </>
   );

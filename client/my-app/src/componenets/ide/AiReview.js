@@ -34,7 +34,7 @@ function typeToLabel(type) {
  *  review  {object | null}  — parsed JSON from AI service, or null
  *  loading {boolean}        — true while awaiting AI response
  */
-export default function AiReview({ review, loading }) {
+export default function AiReview({ review, loading, style, onResizeStart }) {
 
     if (!loading && !review) return null;
 
@@ -47,7 +47,8 @@ export default function AiReview({ review, loading }) {
     const complexityFields = COMPLEXITY_KEYS.filter(k => review?.[k]);
 
     return (
-        <div className="ai-review-panel">
+        <div className="ai-review-panel" style={style}>
+            <div className="panel-resizer" onMouseDown={onResizeStart} />
 
             {/* ── Header ── */}
             <div className="ai-review-header">

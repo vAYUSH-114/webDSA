@@ -88,3 +88,46 @@ export async function reviewCode(code, language, exitCode, stdout, stderr) {
     if (data.success) return data.review;
     throw new Error(data.message || "Could not review code.");
 }
+
+
+export async function getComments(sheetId) {
+    const { data } = await api.get(`/comments/${sheetId}`);
+    if (data.success) return data.comments;
+    throw new Error(data.message || "Could not get comments.");
+}
+
+export async function postComment(sheetId, comment) {
+    const { data } = await api.post(`/comments`, { sheetId, comment });
+    if (data.success) return data.comment;
+    throw new Error(data.message || "Could not post comment.");
+}
+
+export async function postReply(sheetId, parentCommentId, comment) {
+    const { data } = await api.post(`/comments/reply`, { sheetId, parentCommentId, comment });
+    if (data.success) return data.comment;
+    throw new Error(data.message || "Could not post reply.");
+}
+
+export async function updateComment(id, comment) {
+    const { data } = await api.put(`/comments/${id}`, { comment });
+    if (data.success) return data.comment;
+    throw new Error(data.message || "Could not update comment.");
+}
+
+export async function deleteComment(id) {
+    const { data } = await api.delete(`/comments/${id}`);
+    if (data.success) return true;
+    throw new Error(data.message || "Could not delete comment.");
+}
+
+export async function fetchOtp(email) {
+    const { data } = await api.post("/api/user/register/otp", { email });
+    if (data.success || data.succes) return data.message;
+    throw new Error(data.message || "Could not fetch OTP.");
+}
+
+export async function verifyOtp(otp, email) {
+    const { data } = await api.post("/api/user/register/otp/verify", { otp, email });
+    if (data.success || data.succes) return data.message;
+    throw new Error(data.message || "Could not verify OTP.");
+}

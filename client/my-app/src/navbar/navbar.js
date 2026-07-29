@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAppContext } from '../service/contextProvider';
 import './navbar.css';
 
 export default function Navbar() {
     const { user, setUser } = useAppContext();
+    const navigate = useNavigate();
     const [dropdownOpen, setDropdownOpen] = useState(false);
-
+    const [showUserProfile, setShowUserProfile] = useState(false);
     const handleLogout = async () => {
         try {
             await fetch("http://localhost:5678/api/user/logout", {
@@ -14,6 +15,7 @@ export default function Navbar() {
                 credentials: "include",
             });
             setUser(null); // clear user context
+            navigate("/login");
         } catch (e) {
             console.error(e);
         }
@@ -91,8 +93,30 @@ export default function Navbar() {
                 <div className="navbar-actions">
                     {user ? (
                         <div className="navbar-user-profile">
-                            <span className="navbar-username">{user.name || user.email}</span>
-                            <Link onClick={handleLogout} className="btn-nav btn-logout-nav">Logout</Link>
+                            <Link onClick={() => setShowUserProfile(!showUserProfile)} className="navbar-username">{user.name.charAt(0).toUpperCase()}</Link>
+                            <div className="navbar-user-profile-dropdown">
+                                {showUserProfile && (
+                                    <div className="dropdown-menu user-profile-menu">
+                                        <div className="user-info-section">
+                                            <div className="user-name-meta">{user.name}</div>
+                                            <div className="user-email-meta">{user.email}</div>
+                                        </div>
+                                        <div className="dropdown-divider"></div>
+                                        <ul>
+                                            <li>
+                                                <Link to="/edit-profile" className="dropdown-link" onClick={() => setShowUserProfile(false)}>
+                                                    Edit Profile
+                                                </Link>
+                                            </li>
+                                            <li>
+                                                <Link onClick={() => { handleLogout(); setShowUserProfile(false); }} className="dropdown-link dropdown-logout-link">
+                                                    Logout
+                                                </Link>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     ) : (
                         <div className="navbar-auth-buttons">

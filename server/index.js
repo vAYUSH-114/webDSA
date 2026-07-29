@@ -16,6 +16,7 @@ import { workspaceRouter } from "./src/routes/workspace.routes.js"
 import { filesRouter } from "./src/routes/files.routes.js";
 import runRouter from "./src/routes/run.routes.js";
 import { aiReviewerRouter } from './src/routes/ai.routes.js'
+import { commentRoutes } from "./src/routes/comment.route.js";
 
 app.use(cors({
     origin: ["http://localhost:3000", "http://localhost:3001", "http://localhost:5173"],
@@ -41,6 +42,7 @@ app.use("/workspace", workspaceRouter);
 app.use("/file", filesRouter);
 app.use("/run", runRouter);
 app.use("/ai", aiReviewerRouter);
+app.use("/comments", commentRoutes);
 
 app.listen(port, () => {
     console.log(`running on port ${port}`);
