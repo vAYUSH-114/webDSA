@@ -8,6 +8,7 @@
     height: 320px;          /* fixed visible height — body scrolls inside */
     overflow: hidden;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
 }
 
 /* ── Header bar (matches .panel-header in ide.css) ── */

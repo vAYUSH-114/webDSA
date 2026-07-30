@@ -17,6 +17,55 @@ export default function Ide() {
     const [input, setInput] = useState("");
     const [output, setOutput] = useState("");
 
+    const [bottomPanelHeight, setBottomPanelHeight] = useState(200);
+    const [aiReviewHeight, setAiReviewHeight] = useState(300);
+
+    const startResizeBottom = (e) => {
+        e.preventDefault();
+        const startY = e.clientY;
+        const startHeight = bottomPanelHeight;
+
+        const doResize = (moveEvent) => {
+            const deltaY = startY - moveEvent.clientY;
+            setBottomPanelHeight(Math.max(50, Math.min(startHeight + deltaY, window.innerHeight * 0.8)));
+        };
+
+        const stopResize = () => {
+            document.removeEventListener("mousemove", doResize);
+            document.removeEventListener("mouseup", stopResize);
+            document.body.style.cursor = "default";
+            document.body.style.userSelect = "auto";
+        };
+
+        document.addEventListener("mousemove", doResize);
+        document.addEventListener("mouseup", stopResize);
+        document.body.style.cursor = "ns-resize";
+        document.body.style.userSelect = "none";
+    };
+
+    const startResizeAi = (e) => {
+        e.preventDefault();
+        const startY = e.clientY;
+        const startHeight = aiReviewHeight;
+
+        const doResize = (moveEvent) => {
+            const deltaY = startY - moveEvent.clientY;
+            setAiReviewHeight(Math.max(50, Math.min(startHeight + deltaY, window.innerHeight * 0.8)));
+        };
+
+        const stopResize = () => {
+            document.removeEventListener("mousemove", doResize);
+            document.removeEventListener("mouseup", stopResize);
+            document.body.style.cursor = "default";
+            document.body.style.userSelect = "auto";
+        };
+
+        document.addEventListener("mousemove", doResize);
+        document.addEventListener("mouseup", stopResize);
+        document.body.style.cursor = "ns-resize";
+        document.body.style.userSelect = "none";
+    };
+
     const codeRef = useRef(code);
     useEffect(() => {
         codeRef.current = code;
@@ -131,11 +180,17 @@ export default function Ide() {
                 />
             </div>
 
-            <div className="bottom-panel">
+            <div className="bottom-panel" style={{ height: `${bottomPanelHeight}px` }}>
+                <div className="panel-resizer" onMouseDown={startResizeBottom} style={{ cursor: "ns-resize" }} />
                 <InputPanel value={input} onChange={setInput} />
                 <OutputPanel value={output} />
             </div>
-            <AiReview review={review} loading={reviewLoading} />
+            <AiReview 
+                review={review} 
+                loading={reviewLoading} 
+                style={{ height: `${aiReviewHeight}px` }} 
+                onResizeStart={startResizeAi} 
+            />
         </div>
     );
 }

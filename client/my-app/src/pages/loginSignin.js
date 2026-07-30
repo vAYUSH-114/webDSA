@@ -1,15 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import '../App.css';
-import FormData from '../componenets/formData.js';
+import Login from '../componenets/login.js';
+import Register from '../componenets/register.js';
 import { useAppContext } from '../service/contextProvider.js';
-import { useNavigate } from "react-router-dom";
-
+import { useAuth } from '../context/AuthContext.js';
+import { useNavigate, useLocation } from "react-router-dom";
 
 function LoginSignin() {
     const navigate = useNavigate();
+    const location = useLocation();
 
-    const [isLogin, setIsLogin] = useState(false);
-    const { user, setUser } = useAppContext();
+    const isLogin = location.pathname !== '/register';
+    const { setUser } = useAppContext();
+    const { setUser: setAuthUser } = useAuth();
     const [checkingAuth, setCheckingAuth] = useState(true);
 
     useEffect(() => {
@@ -17,14 +20,14 @@ function LoginSignin() {
             try {
                 const response = await fetch("http://localhost:5678/api/user/me", {
                     method: "GET",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    credentials: "include" // Send cookies
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include"
                 });
                 if (response.ok) {
                     const data = await response.json();
                     setUser(data.user);
+                    setAuthUser(data.user);
+                    navigate("/dashboard");
                 }
             } catch (err) {
                 console.error("Auth check failed:", err);
@@ -34,30 +37,20 @@ function LoginSignin() {
         };
 
         fetchUser();
-    }, []);
+    }, [navigate, setUser, setAuthUser]);
 
     const handleAuthSuccess = (userData) => {
         setUser(userData);
-    };
-
-    const handleLogout = async () => {
-        try {
-            await fetch("http://localhost:5678/api/user/logout", {
-                method: "POST",
-                credentials: "include"
-            });
-            navigate("/login");
-        } catch (err) {
-            console.error("Logout failed:", err);
-        }
-        setUser(null);
+        setAuthUser(userData);
     };
 
     if (checkingAuth) {
         return (
             <div className="App">
                 <header className="App-header">
-                    <div className="status-badge" style={{ animation: 'pulse 1.5s infinite' }}>Verifying Session...</div>
+                    <div className="status-badge" style={{ animation: 'pulse 1.5s infinite' }}>
+                        Verifying Session...
+                    </div>
                 </header>
             </div>
         );
@@ -66,24 +59,19 @@ function LoginSignin() {
     return (
         <div className="App">
             <header className="App-header">
-                {user ? (
-                    <div className="welcome-card">
-                        <h2>Welcome back, <span className="highlight">{user.name || 'User'}</span>!</h2>
-                        <p className="user-email">{user.email}</p>
-                        <div className="status-badge">Authenticated</div>
-                        <button onClick={handleLogout} className="btn btn-logout">
-                            Sign Out
-                        </button>
-                    </div>
-                ) : (
-                    <div className="auth-card">
-                        <FormData
-                            login={isLogin}
-                            toggleMode={() => setIsLogin(!isLogin)}
+                <div className="auth-card">
+                    {isLogin ? (
+                        <Login
+                            toggleMode={() => navigate("/register")}
                             onSubmit={handleAuthSuccess}
                         />
-                    </div>
-                )}
+                    ) : (
+                        <Register
+                            toggleMode={() => navigate("/login")}
+                            onSubmit={handleAuthSuccess}
+                        />
+                    )}
+                </div>
             </header>
         </div>
     );
