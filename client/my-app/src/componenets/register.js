@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { api, BASE, setTempRegistrationData } from '../service/workspace';
+
 export default function Register({ toggleMode, onSubmit }) {
     const navigate = useNavigate()
     const [name, setName] = useState('');
@@ -16,35 +18,27 @@ export default function Register({ toggleMode, onSubmit }) {
 
         try {
             const payload = { name, email, password };
-            
-            const exist = await fetch(`http://localhost:5678/api/user/exist`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                credentials: 'include',
-                body: JSON.stringify({ email }),
-            });
+            setTempRegistrationData(payload);
 
-            const data = await exist.json();
-            if (!exist.ok) {
-                throw new Error(data.error || 'Something went wrong');
-            }
+            const response = await api.post('/api/user/exist', { email });
+            const data = response.data;
+
             setMessage(data.message || 'OTP sent successfully! Redirecting to OTP verification...');
+            
             if (data.success) {
                 setTimeout(() => {
-                    navigate('/register/otp', { state: payload });
+                    navigate('/register/otp', { state: { email } });
                 }, 1000);
             }
         } catch (err) {
-            setError(err.message);
+            setError(err.response?.data?.error || err.message || 'Something went wrong');
         } finally {
             setLoading(false);
         }
     };
 
     const handleGoogleLogin = () => {
-        window.location.href = 'http://localhost:5678/auth/google';
+        window.location.href = `${BASE}/auth/google`;
     };
 
     return (

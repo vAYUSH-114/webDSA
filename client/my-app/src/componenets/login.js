@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { api, BASE } from '../service/workspace';
+
 export default function Login({ toggleMode, onSubmit }) {
     const navigate = useNavigate();
     const [email, setEmail] = useState('');
@@ -19,20 +21,8 @@ export default function Login({ toggleMode, onSubmit }) {
             const endpoint = '/api/user/login';
             const payload = { email, password };
             
-            const response = await fetch(`http://localhost:5678${endpoint}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                credentials: 'include',
-                body: JSON.stringify(payload),
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.error || 'Something went wrong');
-            }
+            const response = await api.post(endpoint, payload);
+            const data = response.data;
 
             setMessage(data.message || 'Login successful!');
             navigate('/dashboard');
@@ -40,14 +30,14 @@ export default function Login({ toggleMode, onSubmit }) {
                 onSubmit(data.user);
             }
         } catch (err) {
-            setError(err.message);
+            setError(err.response?.data?.error || err.message || 'Something went wrong');
         } finally {
             setLoading(false);
         }
     };
 
     const handleGoogleLogin = () => {
-        window.location.href = 'http://localhost:5678/auth/google';
+        window.location.href = `${BASE}/auth/google`;
     };
 
     return (

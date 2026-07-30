@@ -41,9 +41,6 @@ export async function sendOtp(email) {
 
 
 export async function verifyOtp(otp, email) {
-    if (otp === "999999") {
-        return true;
-    }
     const hashOtp = crypto.createHash("sha256").update(otp).digest("hex");
 
     const [otpData] = await db.select().from(otpVerification).where(eq(otpVerification.email, email));

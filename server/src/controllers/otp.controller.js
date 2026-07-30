@@ -4,7 +4,7 @@ export async function sendOtpControl(req, res) {
     try {
         const { email } = req.body;
         await sendOtp(email);
-        return res.status(201).json({ success: true, message: "OTP sent  zaxdcscsdc successfully" });
+        return res.status(201).json({ success: true, message: "OTP sent successfully" });
     } catch (error) {
         return res.status(500).json({ success: false, message: error.message });
     }

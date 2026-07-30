@@ -1,8 +1,8 @@
 import axios from "axios";
 
-const BASE = "http://localhost:5678";
+export const BASE = "http://localhost:5678";
 
-const api = axios.create({
+export const api = axios.create({
     baseURL: BASE,
     withCredentials: true,
 });
@@ -130,4 +130,18 @@ export async function verifyOtp(otp, email) {
     const { data } = await api.post("/api/user/register/otp/verify", { otp, email });
     if (data.success || data.succes) return data.message;
     throw new Error(data.message || "Could not verify OTP.");
+}
+
+let tempRegistrationData = null;
+
+export function setTempRegistrationData(data) {
+    tempRegistrationData = data;
+}
+
+export function getTempRegistrationData() {
+    return tempRegistrationData;
+}
+
+export function clearTempRegistrationData() {
+    tempRegistrationData = null;
 }

@@ -5,6 +5,7 @@ import Register from '../componenets/register.js';
 import { useAppContext } from '../service/contextProvider.js';
 import { useAuth } from '../context/AuthContext.js';
 import { useNavigate, useLocation } from "react-router-dom";
+import { api } from '../service/workspace.js';
 
 function LoginSignin() {
     const navigate = useNavigate();
@@ -18,17 +19,11 @@ function LoginSignin() {
     useEffect(() => {
         const fetchUser = async () => {
             try {
-                const response = await fetch("http://localhost:5678/api/user/me", {
-                    method: "GET",
-                    headers: { "Content-Type": "application/json" },
-                    credentials: "include"
-                });
-                if (response.ok) {
-                    const data = await response.json();
-                    setUser(data.user);
-                    setAuthUser(data.user);
-                    navigate("/dashboard");
-                }
+                const response = await api.get("/api/user/me");
+                const data = response.data;
+                setUser(data.user);
+                setAuthUser(data.user);
+                navigate("/dashboard");
             } catch (err) {
                 console.error("Auth check failed:", err);
             } finally {

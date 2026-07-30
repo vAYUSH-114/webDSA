@@ -13,16 +13,30 @@ userRoute.post('/register/otp/verify', verifyOtpControl);
 userRoute.post('/login', login);
 userRoute.get('/me', getMe);
 userRoute.post('/logout', logout);
+import { otpVerification } from '../schema/otpVerification.js';
+
 userRoute.post('/exist', async (req, res) => {
     try {
         const { email } = req.body;
         if (!email) {
             return res.status(400).json({ error: "Email is required" });
         }
+
+        // Enforce per-email cooldown check (60 seconds) before sending OTP
+        const [lastOtp] = await db.select().from(otpVerification).where(eq(otpVerification.email, email));
+        if (lastOtp) {
+            const timeSinceLast = Date.now() - new Date(lastOtp.createdAt).getTime();
+            if (timeSinceLast < 60 * 1000) {
+                return res.status(429).json({ error: "Too many requests. Please wait before requesting another OTP." });
+            }
+        }
+
         const exist = await db.select().from(users).where(eq(users.email, email));
         if (exist.length > 0) {
-            return res.status(400).json({ error: "User already exists" });
+            // Predictably return successful response to prevent account enumeration
+            return res.status(200).json({ success: true, message: "OTP sent successfully! Redirecting..." });
         }
+
         await sendOtp(email);
         return res.status(200).json({ success: true, message: "OTP sent successfully! Redirecting..." });
     } catch (error) {

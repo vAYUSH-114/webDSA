@@ -17,6 +17,7 @@ export function QuestionItem({
                     {/* Status Checkbox */}
                     <input
                         type="checkbox"
+                        aria-label={`Mark ${q.name} as solved`}
                         className="q-status-checkbox"
                         checked={isSolved}
                         onChange={() => onToggleSolved(topicId, q.num)}
