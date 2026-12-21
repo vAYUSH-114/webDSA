@@ -1,7 +1,7 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useMemo } from "react";
 import "./otp.css";
 import { useNavigate, useLocation } from "react-router-dom";
-import { verifyOtp, fetchOtp, api, BASE, getTempRegistrationData, clearTempRegistrationData } from "../service/workspace";
+import { verifyOtp, fetchOtp, api, getTempRegistrationData, clearTempRegistrationData } from "../service/workspace";
 import { useAppContext } from "../service/contextProvider.js";
 import { useAuth } from "../context/AuthContext.js";
 
@@ -12,7 +12,7 @@ export function OtpComponent(props) {
     const { setUser } = useAppContext();
     const { setUser: setAuthUser } = useAuth();
 
-    const registerPayload = getTempRegistrationData() || {};
+    const registerPayload = useMemo(() => getTempRegistrationData() || {}, []);
 
     useEffect(() => {
         if (!registerPayload?.name || !registerPayload?.password) {
@@ -60,21 +60,11 @@ export function OtpComponent(props) {
 
         } catch (err) {
             console.error(err);
-            setError(err.response?.data?.error || err.message || "Invalid or expired OTP");
+            setError(err.response?.data?.error || err.response?.data?.message || err.message || "Invalid or expired OTP");
         } finally {
             setLoading(false);
         }
     };
-
-
-    const handleGoogleLogin = () => {
-        window.location.href = `${BASE}/auth/google`;
-    };
-
-
-
-
-
 
     const handleResendOtp = async (e) => {
         e.preventDefault();
@@ -90,7 +80,7 @@ export function OtpComponent(props) {
             setMessage(msg || "OTP has been resent successfully!");
         } catch (err) {
             console.error(err);
-            setError(err.message || "Failed to resend OTP");
+            setError(err.response?.data?.error || err.response?.data?.message || err.message || "Failed to resend OTP");
         } finally {
             setLoading(false);
         }

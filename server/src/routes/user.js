@@ -17,10 +17,11 @@ import { otpVerification } from '../schema/otpVerification.js';
 
 userRoute.post('/exist', async (req, res) => {
     try {
-        const { email } = req.body;
-        if (!email) {
+        const rawEmail = req.body?.email;
+        if (!rawEmail || typeof rawEmail !== "string" || !rawEmail.trim()) {
             return res.status(400).json({ error: "Email is required" });
         }
+        const email = rawEmail.trim().toLowerCase();
 
         // Enforce per-email cooldown check (60 seconds) before sending OTP
         const [lastOtp] = await db.select().from(otpVerification).where(eq(otpVerification.email, email));

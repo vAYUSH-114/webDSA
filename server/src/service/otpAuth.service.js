@@ -7,8 +7,12 @@ import { transporter } from "../utils/transporter.js"
 
 
 
-export async function sendOtp(email) {
-    const otp = crypto.randomInt(100000, 999999).toString();
+export async function sendOtp(rawEmail) {
+    if (!rawEmail || typeof rawEmail !== "string" || !rawEmail.trim()) {
+        throw new Error("Email is required");
+    }
+    const email = rawEmail.trim().toLowerCase();
+    const otp = crypto.randomInt(100000, 1000000).toString();
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000);
     const hashOtp = crypto.createHash("sha256").update(otp).digest("hex");
 
@@ -31,7 +35,7 @@ export async function sendOtp(email) {
 
             <h1>${otp}</h1>
 
-            <p>This OTP will expire in 5 minutes.</p>
+            <p>This OTP will expire in 10 minutes.</p>
         `,
     });
 
@@ -40,8 +44,12 @@ export async function sendOtp(email) {
 
 
 
-export async function verifyOtp(otp, email) {
-    const hashOtp = crypto.createHash("sha256").update(otp).digest("hex");
+export async function verifyOtp(otp, rawEmail) {
+    if (!otp || !rawEmail || typeof rawEmail !== "string") {
+        throw new Error("OTP not found");
+    }
+    const email = rawEmail.trim().toLowerCase();
+    const hashOtp = crypto.createHash("sha256").update(String(otp).trim()).digest("hex");
 
     const [otpData] = await db.select().from(otpVerification).where(eq(otpVerification.email, email));
 

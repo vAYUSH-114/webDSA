@@ -6,18 +6,24 @@ import { eq } from "drizzle-orm";
 import bcrypt from "bcrypt";
 import crypto from "crypto";
 
-import { createWorkspace } from "../service/workspace.service.js";
-import { createFolderService } from "../service/folder.service.js";
-import { createFileService } from "../service/file.service.js";
+import { getWorkspace } from "../service/workspace.service.js";
 import { initializeWorkspace } from '../service/workspaceInitializer.service.js';
 
-const client = new OAuth2Client(
-    process.env.GOOGLE_CLIENT_ID,
-    process.env.GOOGLE_CLIENT_SECRET,
-    process.env.GOOGLE_REDIRECT_URI || 'http://localhost:5678/google/callback'
-);
+function getOAuthClient() {
+    return new OAuth2Client(
+        process.env.GOOGLE_CLIENT_ID,
+        process.env.GOOGLE_CLIENT_SECRET,
+        process.env.GOOGLE_REDIRECT_URI || 'http://localhost:5000/google/callback'
+    );
+}
 
 export const redirectToGoogle = (req, res) => {
+    const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
+    if (!process.env.GOOGLE_CLIENT_ID || !process.env.GOOGLE_CLIENT_SECRET) {
+        return res.redirect(`${clientUrl}/login?error=${encodeURIComponent("Google OAuth is not configured on the server")}`);
+    }
+
+    const client = getOAuthClient();
     const authorizeUrl = client.generateAuthUrl({
         access_type: 'offline',
         scope: [
@@ -32,16 +38,23 @@ export const redirectToGoogle = (req, res) => {
 
 // Handle OAuth2 redirection callback from Google
 export const googleCallback = async (req, res) => {
-    const { code } = req.query;
+    const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
+    const { code, error: oauthError } = req.query;
+
+    if (oauthError) {
+        console.error('Google OAuth callback error param:', oauthError);
+        return res.redirect(`${clientUrl}/login?error=${encodeURIComponent("Google sign-in was cancelled or denied")}`);
+    }
 
     if (!code) {
-        return res.status(400).json({ error: 'Auth code not provided' });
+        return res.redirect(`${clientUrl}/login?error=${encodeURIComponent("Google authorization code was not provided")}`);
     }
 
     try {
+        const client = getOAuthClient();
+
         // Exchange the authorization code for tokens
         const { tokens } = await client.getToken(code);
-        client.setCredentials(tokens);
 
         // Verify and decode the ID token
         const ticket = await client.verifyIdToken({
@@ -50,31 +63,22 @@ export const googleCallback = async (req, res) => {
         });
         const payload = ticket.getPayload();
 
-        const { email, name } = payload;
+        const email = payload?.email?.trim().toLowerCase();
+        const name = payload?.name?.trim() || email?.split("@")[0] || "User";
+
+        if (!email) {
+            return res.redirect(`${clientUrl}/login?error=${encodeURIComponent("Google account email not available")}`);
+        }
 
         // Check if the user already exists in DB
-        let userList = await db.select().from(users).where(eq(users.email, email));
+        const userList = await db.select().from(users).where(eq(users.email, email));
         let user = userList[0];
 
-        // If user does not exist, register them
-        // if (!user) {
-        //     const randomPassword = crypto.randomBytes(16).toString('hex');
-        //     const passwordHash = await bcrypt.hash(randomPassword, 10);
-
-        //     const insertedUsers = await db.insert(users).values({
-        //         name,
-        //         email,
-        //         passwordHash,
-        //     }).returning();
-        //     user = insertedUsers[0];
-        // }
-
-        //
         if (!user) {
             const randomPassword = crypto.randomBytes(16).toString("hex");
             const passwordHash = await bcrypt.hash(randomPassword, 10);
 
-            const inseretdUsers = await db.transaction(async (tx) => {
+            await db.transaction(async (tx) => {
                 const insertedUsers = await tx
                     .insert(users)
                     .values({
@@ -83,12 +87,16 @@ export const googleCallback = async (req, res) => {
                         passwordHash,
                     }).returning();
                 user = insertedUsers[0];
-                await initializeWorkspace(tx, user.id); // if create files fails everything rollback autometiclay. NO ORPHAN.
-            })
-
-
+                await initializeWorkspace(tx, user.id);
+            });
+        } else {
+            const existingWorkspace = await getWorkspace(user.id);
+            if (!existingWorkspace) {
+                await db.transaction(async (tx) => {
+                    await initializeWorkspace(tx, user.id);
+                });
+            }
         }
-        //
 
         // Generate JWT token
         const token = jwt.sign(
@@ -106,15 +114,15 @@ export const googleCallback = async (req, res) => {
         res.cookie("token", token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
-            sameSite: "lax",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             maxAge: 60 * 60 * 1000,
         });
 
         // Redirect back to frontend React application
-        return res.redirect(process.env.CLIENT_URL || "http://localhost:3000");
+        return res.redirect(clientUrl);
 
     } catch (error) {
         console.error('Google Auth Error:', error);
-        return res.status(500).json({ error: 'Authentication failed' });
+        return res.redirect(`${clientUrl}/login?error=${encodeURIComponent("Google authentication failed. Please try again.")}`);
     }
 };

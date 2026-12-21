@@ -31,7 +31,7 @@ export default function Register({ toggleMode, onSubmit }) {
                 }, 1000);
             }
         } catch (err) {
-            setError(err.response?.data?.error || err.message || 'Something went wrong');
+            setError(err.response?.data?.error || err.response?.data?.message || err.message || 'Something went wrong');
         } finally {
             setLoading(false);
         }

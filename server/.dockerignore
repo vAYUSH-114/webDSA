@@ -1,0 +1,12 @@
+node_modules
+Dockerfile
+.dockerignore
+nginx.conf
+.env
+.env.*
+temp
+docker
+.git
+.gitignore
+*.log
+testRunner.js

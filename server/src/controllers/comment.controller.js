@@ -119,6 +119,13 @@ export async function updateComment(req, res) {
             { comment }
         );
 
+        if (!updatedComment) {
+            return res.status(404).json({
+                success: false,
+                message: "Comment not found or unauthorized.",
+            });
+        }
+
         return res.status(200).json({
             success: true,
             message: "Comment updated successfully.",
@@ -138,10 +145,17 @@ export async function deleteComment(req, res) {
         const { id } = req.params;
         const userId = req.user.id;
 
-        await deleteCommentService(
+        const deleted = await deleteCommentService(
             Number(id),
             userId
         );
+
+        if (!deleted) {
+            return res.status(404).json({
+                success: false,
+                message: "Comment not found or unauthorized.",
+            });
+        }
 
         return res.status(200).json({
             success: true,

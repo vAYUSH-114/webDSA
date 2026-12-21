@@ -8,7 +8,13 @@ import { initializeWorkspace } from "./workspaceInitializer.service.js";
 export const createUser = async (req, res) => {
     try {
 
-        const { name, email, password } = req.body;
+        const { name, email: rawEmail, password } = req.body;
+        if (!name || typeof name !== "string" || !name.trim() || !rawEmail || typeof rawEmail !== "string" || !rawEmail.trim() || !password) {
+            return res.status(400).json({
+                error: "Name, email, and password are required",
+            });
+        }
+        const email = rawEmail.trim().toLowerCase();
         const exist = await db
             .select()
             .from(users)
@@ -29,7 +35,7 @@ export const createUser = async (req, res) => {
             newUser = await tx
                 .insert(users)
                 .values({
-                    name,
+                    name: name.trim(),
                     email,
                     passwordHash: hashedPassword,
                 })
@@ -55,7 +61,7 @@ export const createUser = async (req, res) => {
         res.cookie("token", token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
-            sameSite: "strict",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
             maxAge: 60 * 60 * 1000,
         });
 
@@ -75,7 +81,13 @@ export const createUser = async (req, res) => {
 
 export const login = async (req, res) => {
     try {
-        const { email, password } = req.body;
+        const { email: rawEmail, password } = req.body;
+        if (!rawEmail || typeof rawEmail !== "string" || !rawEmail.trim() || !password) {
+            return res.status(400).json({
+                error: "Email and password are required",
+            });
+        }
+        const email = rawEmail.trim().toLowerCase();
 
         const exist = await db.select().from(users).where(eq(users.email, email));
 
@@ -109,7 +121,7 @@ export const login = async (req, res) => {
         res.cookie("token", token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
-            sameSite: "strict",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
             maxAge: 60 * 60 * 1000,
         });
         const { passwordHash, ...userWithoutPassword } = user;
@@ -151,7 +163,7 @@ export const logout = async (req, res) => {
     res.clearCookie("token", {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
-        sameSite: "strict",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
     });
     return res.status(200).json({ message: "Logged out successfully" });
 };
