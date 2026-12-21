@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAppContext } from '../service/contextProvider';
+import { useAuth } from '../context/AuthContext';
+import { api } from '../service/workspace';
 import './navbar.css';
 
 export default function Navbar() {
     const { user, setUser } = useAppContext();
+    const { setUser: setAuthUser } = useAuth();
     const navigate = useNavigate();
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [showUserProfile, setShowUserProfile] = useState(false);
     const handleLogout = async () => {
         try {
-            await fetch("http://localhost:5678/api/user/logout", {
-                method: "POST",
-                credentials: "include",
-            });
+            await api.post("/api/user/logout");
             setUser(null); // clear user context
+            setAuthUser(null);
             navigate("/login");
         } catch (e) {
             console.error(e);
@@ -25,7 +26,7 @@ export default function Navbar() {
         <nav className="navbar">
             <div className="navbar-container">
                 <div className="navbar-brand">
-                    <Link to="/" className="navbar-logo" onClick={() => setDropdownOpen(false)}>AuthPortal</Link>
+                    <Link to="/" className="navbar-logo" onClick={() => setDropdownOpen(false)}>DSA-VISUALIZER</Link>
                 </div>
 
                 <div className="navbar-menu-container">
@@ -83,9 +84,6 @@ export default function Navbar() {
                             <Link to="/chainSheet" className="dropdown-link">
                                 ChainSheet
                             </Link>
-                            <Link to="/todo" className="dropdown-link">
-                                Revision
-                            </Link>
                         </>}
                     </div>
                 </div>
@@ -93,12 +91,12 @@ export default function Navbar() {
                 <div className="navbar-actions">
                     {user ? (
                         <div className="navbar-user-profile">
-                            <Link onClick={() => setShowUserProfile(!showUserProfile)} className="navbar-username">{user.name.charAt(0).toUpperCase()}</Link>
+                            <Link onClick={() => setShowUserProfile(!showUserProfile)} className="navbar-username">{(user.name || user.email || "U").charAt(0).toUpperCase()}</Link>
                             <div className="navbar-user-profile-dropdown">
                                 {showUserProfile && (
                                     <div className="dropdown-menu user-profile-menu">
                                         <div className="user-info-section">
-                                            <div className="user-name-meta">{user.name}</div>
+                                            <div className="user-name-meta">{user.name || "User"}</div>
                                             <div className="user-email-meta">{user.email}</div>
                                         </div>
                                         <div className="dropdown-divider"></div>

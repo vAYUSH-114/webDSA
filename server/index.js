@@ -1,10 +1,8 @@
+import "dotenv/config";
 import express from "express";
-import dotenv from "dotenv";
-
-dotenv.config();
 
 const app = express();
-const port = process.env.PORT || 5678;
+const port = process.env.PORT || 5000;
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { securityMiddleware } from "./arcjet.js";
@@ -18,10 +16,29 @@ import runRouter from "./src/routes/run.routes.js";
 import { aiReviewerRouter } from './src/routes/ai.routes.js'
 import { commentRoutes } from "./src/routes/comment.route.js";
 
+const allowedOrigins = [
+    "http://localhost:3000",
+    "http://localhost:3001",
+    "http://localhost:5173",
+    ...(process.env.CLIENT_URL
+        ? process.env.CLIENT_URL.split(",").map((origin) => origin.trim().replace(/\/+$/, ""))
+        : []),
+];
+
+app.set("trust proxy", 1);
 app.use(cors({
-    origin: ["http://localhost:3000", "http://localhost:3001", "http://localhost:5173"],
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+        return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true
 }));
+app.get("/health", (req, res) => {
+    res.status(200).json({ status: "ok" });
+});
+
 app.use(cookieParser());
 app.use(express.json());
 app.use(securityMiddleware());

@@ -1,7 +1,7 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect, useMemo } from "react";
 import "./otp.css";
 import { useNavigate, useLocation } from "react-router-dom";
-import { verifyOtp, fetchOtp } from "../service/workspace";
+import { verifyOtp, fetchOtp, api, getTempRegistrationData, clearTempRegistrationData } from "../service/workspace";
 import { useAppContext } from "../service/contextProvider.js";
 import { useAuth } from "../context/AuthContext.js";
 
@@ -12,8 +12,15 @@ export function OtpComponent(props) {
     const { setUser } = useAppContext();
     const { setUser: setAuthUser } = useAuth();
 
-    const registerPayload = location.state || {};
-    const initialEmail = propEmail || registerPayload.email || "";
+    const registerPayload = useMemo(() => getTempRegistrationData() || {}, []);
+
+    useEffect(() => {
+        if (!registerPayload?.name || !registerPayload?.password) {
+            navigate("/register");
+        }
+    }, [registerPayload, navigate]);
+
+    const initialEmail = propEmail || location.state?.email || registerPayload.email || "";
     const [email, setEmail] = useState(initialEmail);
     const [hasEmailInState] = useState(!!initialEmail);
 
@@ -21,6 +28,10 @@ export function OtpComponent(props) {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [message, setMessage] = useState('');
+
+    if (!registerPayload?.name || !registerPayload?.password) {
+        return null;
+    }
 
     const handleVerifyOtp = async (e) => {
         e.preventDefault();
@@ -33,25 +44,14 @@ export function OtpComponent(props) {
             setMessage("Verification successful! Logging in...");
 
             const endpoint = '/api/user/register';
-            const response = await fetch(`http://localhost:5678${endpoint}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                credentials: 'include',
-                body: JSON.stringify(registerPayload),
-            });
+            const response = await api.post(endpoint, registerPayload);
+            const data = response.data;
 
-            if (!response.ok) {
-                const data = await response.json();
-                throw new Error(data.error || 'Failed to complete registration');
-            }
-
-            const data = await response.json();
             if (data.user) {
                 setUser(data.user);
                 setAuthUser(data.user);
             }
+            clearTempRegistrationData();
 
             setTimeout(() => {
                 navigate("/dashboard");
@@ -60,21 +60,11 @@ export function OtpComponent(props) {
 
         } catch (err) {
             console.error(err);
-            setError(err.message || "Invalid or expired OTP");
+            setError(err.response?.data?.error || err.response?.data?.message || err.message || "Invalid or expired OTP");
         } finally {
             setLoading(false);
         }
     };
-
-
-    const handleGoogleLogin = () => {
-        window.location.href = 'http://localhost:5678/auth/google';
-    };
-
-
-
-
-
 
     const handleResendOtp = async (e) => {
         e.preventDefault();
@@ -90,7 +80,7 @@ export function OtpComponent(props) {
             setMessage(msg || "OTP has been resent successfully!");
         } catch (err) {
             console.error(err);
-            setError(err.message || "Failed to resend OTP");
+            setError(err.response?.data?.error || err.response?.data?.message || err.message || "Failed to resend OTP");
         } finally {
             setLoading(false);
         }

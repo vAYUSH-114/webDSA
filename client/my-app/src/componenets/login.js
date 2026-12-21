@@ -1,12 +1,23 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { api, BASE } from '../service/workspace';
+
 export default function Login({ toggleMode, onSubmit }) {
     const navigate = useNavigate();
+    const location = useLocation();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [message, setMessage] = useState('');
+
+    useEffect(() => {
+        const params = new URLSearchParams(location.search);
+        const oauthError = params.get('error');
+        if (oauthError) {
+            setError(oauthError);
+        }
+    }, [location.search]);
 
     
     const handleSubmit = async (e) => {
@@ -19,35 +30,23 @@ export default function Login({ toggleMode, onSubmit }) {
             const endpoint = '/api/user/login';
             const payload = { email, password };
             
-            const response = await fetch(`http://localhost:5678${endpoint}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                credentials: 'include',
-                body: JSON.stringify(payload),
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.error || 'Something went wrong');
-            }
+            const response = await api.post(endpoint, payload);
+            const data = response.data;
 
             setMessage(data.message || 'Login successful!');
-            navigate('/dashboard');
             if (onSubmit) {
                 onSubmit(data.user);
             }
+            navigate('/dashboard');
         } catch (err) {
-            setError(err.message);
+            setError(err.response?.data?.error || err.response?.data?.message || err.message || 'Something went wrong');
         } finally {
             setLoading(false);
         }
     };
 
     const handleGoogleLogin = () => {
-        window.location.href = 'http://localhost:5678/auth/google';
+        window.location.href = `${BASE}/auth/google`;
     };
 
     return (

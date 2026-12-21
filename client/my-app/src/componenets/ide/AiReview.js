@@ -42,8 +42,7 @@ export default function AiReview({ review, loading, style, onResizeStart }) {
     const badgeClass = `ai-review-badge ${type}`;
     const msgStyle = typeToStyle(type);
 
-    // Split fields into complexity group vs the rest
-    const regularFields = Object.keys(FIELD_CONFIG).filter(k => !COMPLEXITY_KEYS.includes(k));
+    // Split fields into complexity group
     const complexityFields = COMPLEXITY_KEYS.filter(k => review?.[k]);
 
     return (

@@ -1,0 +1,11 @@
+node_modules
+build
+Dockerfile
+.dockerignore
+.env
+.env.*
+.git
+.gitignore
+*.log
+build-log.txt
+README.md

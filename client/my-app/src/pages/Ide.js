@@ -122,14 +122,19 @@ export default function Ide() {
             setOutput("Please open a file to run code.");
             return;
         }
-        const { stdout, stderr, exitCode } = await runService(activeFile.language, code, input);
-        if (exitCode === 0) {
-            setOutput(stdout);
-        } else {
-            setOutput(stderr);
-        }
+        try {
+            const { stdout, stderr, exitCode } = await runService(activeFile.language, code, input);
+            if (exitCode === 0) {
+                setOutput(stdout);
+            } else {
+                setOutput(stderr);
+            }
 
-        await handleReview(stdout, stderr, exitCode);
+            await handleReview(stdout, stderr, exitCode);
+        } catch (err) {
+            console.error("Run failed:", err);
+            setOutput(err.response?.data?.error || err.message || "Failed to run code.");
+        }
     };
 
     const handleSubmit = () => {

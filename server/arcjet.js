@@ -10,7 +10,7 @@ export const httpArcjet = arcjetKey
         rules: [
             shield({ mode: arcjetMode }),
             detectBot({ mode: arcjetMode, allow: ['CATEGORY:SEARCH_ENGINE', "CATEGORY:PREVIEW"] }),
-            slidingWindow({ mode: arcjetMode, interval: '3s', max: 1 })
+            slidingWindow({ mode: arcjetMode, interval: '10s', max: 60 })
         ],
     })
     : null;
