@@ -3,135 +3,170 @@ import { Link } from 'react-router-dom';
 import { useAppContext } from '../service/contextProvider';
 import './dashboard.css';
 
+const FEATURES = [
+  {
+    title: 'Sorting Visualizer',
+    description: 'Watch sorting algorithms step by step with adjustable array size and speed.',
+    to: '/sorting',
+    cta: 'Open Sorting',
+    tags: ['Arrays', 'Speed Control'],
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="6" y1="20" x2="6" y2="14" />
+        <line x1="12" y1="20" x2="12" y2="4" />
+        <line x1="18" y1="20" x2="18" y2="10" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Trees (BST)',
+    description: 'Build a Binary Search Tree and animate inorder, preorder, and postorder traversals.',
+    to: '/trees',
+    cta: 'Open Trees',
+    tags: ['BST', 'Traversals'],
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="5" r="2.5" />
+        <circle cx="6" cy="18" r="2.5" />
+        <circle cx="18" cy="18" r="2.5" />
+        <line x1="10.8" y1="7.2" x2="7.2" y2="15.8" />
+        <line x1="13.2" y1="7.2" x2="16.8" y2="15.8" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Graphs & Pathfinding',
+    description: 'Draw walls on Dijkstra’s grid and visualize BFS and DFS graph traversals.',
+    to: '/graphs',
+    cta: 'Open Graphs',
+    tags: ['Dijkstra', 'BFS / DFS'],
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="5" cy="12" r="2.5" />
+        <circle cx="12" cy="5" r="2.5" />
+        <circle cx="19" cy="12" r="2.5" />
+        <circle cx="12" cy="19" r="2.5" />
+        <line x1="7" y1="10" x2="10" y2="7" />
+        <line x1="14" y1="7" x2="17" y2="10" />
+        <line x1="17" y1="14" x2="14" y2="17" />
+        <line x1="10" y1="17" x2="7" y2="14" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Learn DSA',
+    description: 'Topic-wise guides covering concepts, code examples, and complexity tables.',
+    to: '/learn',
+    cta: 'Start Learning',
+    tags: ['Notes', 'Complexity'],
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Online IDE & AI Review',
+    description: 'Organize files, write and run code, and get instant AI feedback on errors and complexity.',
+    to: '/ide',
+    cta: 'Open IDE',
+    tags: ['C++ Runner', 'AI Review'],
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="16 18 22 12 16 6" />
+        <polyline points="8 6 2 12 8 18" />
+      </svg>
+    ),
+  },
+  {
+    title: 'ChainSheet',
+    description: 'Curated DSA problem sheets with progress checkboxes, personal notes, and comments.',
+    to: '/chainSheet',
+    cta: 'Open ChainSheet',
+    tags: ['Sheets', 'Notes & Chat'],
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M9 11l3 3L22 4" />
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+      </svg>
+    ),
+  },
+];
+
 export default function Dashboard() {
   const { user } = useAppContext();
 
   return (
     <div className="dashboard-page">
-      {/* Hero Section */}
+      {/* Hero */}
       <section className="hero-section">
-        <div className="hero-overlay"></div>
+        <div className="hero-glow" aria-hidden="true" />
         <div className="hero-content">
-          <div className="badge-glow">Next-Gen DSA Visualizer</div>
+          <div className="badge-glow">DSA Visualizer</div>
           <h1 className="hero-title">
             Visualize Algorithms.<br />
-            <span className="gradient-text">Compete in Real-Time.</span>
+            <span className="gradient-text">Practice in One Place.</span>
           </h1>
           <p className="hero-subtitle">
-            An interactive learning hub designed for students. Code in our integrated IDE, track progress, map algorithm pathways, and challenge competitors with live WebSocket sessions!
+            Interactive visualizers, concise DSA guides, a built-in IDE with AI review, and curated problem sheets.
           </p>
           <div className="hero-cta">
             {user ? (
-              <Link to="/ide" className="btn-cta btn-primary-cta">Enter the IDE</Link>
+              <Link to="/ide" className="btn-cta btn-primary-cta">Open IDE</Link>
             ) : (
-              <>
-                <Link to="/login" className="btn-cta btn-primary-cta">Get Started Free</Link>
-                <a href="#features" className="btn-cta btn-secondary-cta">Explore Features</a>
-              </>
+              <Link to="/login" className="btn-cta btn-primary-cta">Get Started</Link>
             )}
+            <a href="#features" className="btn-cta btn-secondary-cta">Explore Tools</a>
           </div>
         </div>
       </section>
 
-      {/* Main Stats / Why Students Love It */}
-      <section className="benefits-section">
-        <div className="section-header">
-          <h2 className="section-title">Why Students Succeed Here</h2>
-          <p className="section-desc">Traditional dynamic dashboards look boring. We build tools that make learning data structures engaging, interactive, and community-driven.</p>
-        </div>
-        
-        <div className="benefits-grid">
-          <div className="benefit-card">
-            <div className="benefit-icon">🎓</div>
-            <h3>Structured for Students</h3>
-            <p>From university exams to FAANG technical interviews, we structure learning paths that bridge the gap between theory and code execution.</p>
-          </div>
-          <div className="benefit-card">
-            <div className="benefit-icon">⏱️</div>
-            <h3>Active Progress Tracing</h3>
-            <p>Maintain consistent coding streaks and logging stats. Track solved questions using custom sheets and revision lists designed to identify logic gaps.</p>
-          </div>
-          <div className="benefit-card">
-            <div className="benefit-icon">🚀</div>
-            <h3>Live Mentorship & Competitors</h3>
-            <p>Never learn alone. Find peer competitors online and trigger split-screen live coding mock interviews in seconds.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Overview */}
+      {/* Feature Cards */}
       <section id="features" className="features-section">
         <div className="section-header">
-          <h2 className="section-title">Core Platform Features</h2>
+          <h2 className="section-title">Everything Inside</h2>
+          <p className="section-desc">Jump straight into any tool below.</p>
         </div>
-        
-        <div className="features-grid">
-          <div className="feature-item">
-            <div className="feature-preview visualizer-preview">
-              <div className="node-bar-chart">
-                <div className="bar" style={{height: '60%'}}></div>
-                <div className="bar active-bar" style={{height: '85%'}}></div>
-                <div className="bar" style={{height: '40%'}}></div>
-                <div className="bar" style={{height: '95%'}}></div>
-                <div className="bar active-bar" style={{height: '70%'}}></div>
-              </div>
-            </div>
-            <div className="feature-text">
-              <h3>Algorithm Visualizer</h3>
-              <p>Step through sorting arrays, tree traversals, and graph pathways node-by-node. Control playback speeds to lock down algorithmic principles visually.</p>
-              <div className="tags">
-                <span>Sorting</span><span>Trees</span><span>Graphs</span><span>Recursion</span>
-              </div>
-            </div>
-          </div>
 
-          <div className="feature-item reverse-row">
-            <div className="feature-preview websocket-preview">
-              <div className="chat-box-mock">
-                <div className="chat-msg"><strong>Competitor:</strong> I solved in O(N log N)!</div>
-                <div className="chat-msg user-msg"><strong>You:</strong> Awesome! Working on O(N) space now...</div>
-                <div className="live-badge-glow">● WebSocket Live</div>
+        <div className="features-cards-grid">
+          {FEATURES.map((feature) => (
+            <article key={feature.to} className="feature-card">
+              <div className="feature-card-top">
+                <div className="feature-icon-box">{feature.icon}</div>
+                <div className="feature-tags">
+                  {feature.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
               </div>
-            </div>
-            <div className="feature-text">
-              <h3>Real-Time Group Battling</h3>
-              <p>Powered by active WebSockets. Create coding rooms, invite competitors, discuss solutions instantly, and debug tricky bugs collaboratively.</p>
-              <div className="tags">
-                <span>WebSockets</span><span>Live Chat</span><span>Split Code</span><span>Rankings</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="feature-item">
-            <div className="feature-preview sheet-preview">
-              <div className="progress-bar-circle">
-                <svg viewBox="0 0 36 36" className="circular-chart">
-                  <path className="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <path className="circle" strokeDasharray="75, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <text x="18" y="20.35" className="percentage">75%</text>
-                </svg>
-              </div>
-            </div>
-            <div className="feature-text">
-              <h3>ChainSheets & Revision Board</h3>
-              <p>A smart question tracker to keep your coding routine structured. Save revision notes, tag difficulty indicators, and index key logic setups before exams.</p>
-              <div className="tags">
-                <span>Problem Sheets</span><span>Revision</span><span>Stats</span><span>Tags</span>
-              </div>
-            </div>
-          </div>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+              <Link to={feature.to} className="feature-card-btn">
+                {feature.cta}
+                <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* CTA Footer */}
+      {/* Compact CTA */}
       <section className="cta-banner">
-        <h2>Ready to Level Up Your Coding Game?</h2>
-        <p>Join thousands of developer students learning DSA and battling competitors in real time.</p>
+        <h2>{user ? 'Ready to keep building?' : 'Create a free account'}</h2>
+        <p>
+          {user
+            ? 'Save workspace files, track solved problems, and update your profile anytime.'
+            : 'Unlock the Online IDE, AI code review, and ChainSheet progress tracking.'}
+        </p>
         <div className="footer-cta">
           {user ? (
-            <Link to="/ide" className="btn-cta btn-primary-cta">Enter the Workspace</Link>
+            <>
+              <Link to="/chainSheet" className="btn-cta btn-primary-cta">Go to ChainSheet</Link>
+              <Link to="/edit-profile" className="btn-cta btn-secondary-cta">Edit Profile</Link>
+            </>
           ) : (
-            <Link to="/login" className="btn-cta btn-primary-cta">Start Coding Now</Link>
+            <Link to="/login" className="btn-cta btn-primary-cta">Sign In Free</Link>
           )}
         </div>
       </section>
