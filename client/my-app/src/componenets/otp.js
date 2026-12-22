@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect, useMemo } from "react";
 import "./otp.css";
 import { useNavigate, useLocation } from "react-router-dom";
-import { verifyOtp, fetchOtp, api, getTempRegistrationData, clearTempRegistrationData } from "../service/workspace";
+import { verifyOtp, fetchOtp, api, getTempRegistrationData, clearTempRegistrationData, setAuthToken } from "../service/workspace";
 import { useAppContext } from "../service/contextProvider.js";
 import { useAuth } from "../context/AuthContext.js";
 
@@ -47,6 +47,9 @@ export function OtpComponent(props) {
             const response = await api.post(endpoint, registerPayload);
             const data = response.data;
 
+            if (data.token) {
+                setAuthToken(data.token);
+            }
             if (data.user) {
                 setUser(data.user);
                 setAuthUser(data.user);

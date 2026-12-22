@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAppContext } from '../service/contextProvider';
 import { useAuth } from '../context/AuthContext';
-import { api } from '../service/workspace';
+import { api, clearAuthToken } from '../service/workspace';
 import './navbar.css';
 
 export default function Navbar() {
@@ -22,12 +22,14 @@ export default function Navbar() {
     const handleLogout = async () => {
         try {
             await api.post("/api/user/logout");
+        } catch (e) {
+            console.error(e);
+        } finally {
+            clearAuthToken();
             setUser(null); // clear user context
             setAuthUser(null);
             closeAllMenus();
             navigate("/login");
-        } catch (e) {
-            console.error(e);
         }
     };
 

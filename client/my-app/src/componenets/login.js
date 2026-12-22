@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { api, BASE } from '../service/workspace';
+import { api, BASE, setAuthToken } from '../service/workspace';
 
 export default function Login({ toggleMode, onSubmit }) {
     const navigate = useNavigate();
@@ -33,6 +33,9 @@ export default function Login({ toggleMode, onSubmit }) {
             const response = await api.post(endpoint, payload);
             const data = response.data;
 
+            if (data.token) {
+                setAuthToken(data.token);
+            }
             setMessage(data.message || 'Login successful!');
             if (onSubmit) {
                 onSubmit(data.user);

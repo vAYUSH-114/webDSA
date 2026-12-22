@@ -118,8 +118,11 @@ export const googleCallback = async (req, res) => {
             maxAge: 60 * 60 * 1000,
         });
 
-        // Redirect back to frontend React application
-        return res.redirect(clientUrl);
+        // Redirect back to frontend React application.
+        // Pass token via URL hash fragment so browsers that block cross-site cookies
+        // (Safari ITP, Brave, Firefox, Chrome Incognito) still keep the session.
+        // Fragments are never sent to servers or logged in HTTP access logs.
+        return res.redirect(`${clientUrl}/#token=${encodeURIComponent(token)}`);
 
     } catch (error) {
         console.error('Google Auth Error:', error);

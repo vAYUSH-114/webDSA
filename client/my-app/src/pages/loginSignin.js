@@ -21,9 +21,11 @@ function LoginSignin() {
             try {
                 const response = await api.get("/api/user/me");
                 const data = response.data;
-                setUser(data.user);
-                setAuthUser(data.user);
-                navigate("/dashboard");
+                if (data?.user) {
+                    setUser(data.user);
+                    setAuthUser(data.user);
+                    navigate("/dashboard");
+                }
             } catch (err) {
                 console.error("Auth check failed:", err);
             } finally {

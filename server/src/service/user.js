@@ -69,6 +69,7 @@ export const createUser = async (req, res) => {
 
         return res.status(201).json({
             message: "User created successfully",
+            token,
             user: userWithoutPassword,
         });
     } catch (error) {
@@ -127,6 +128,7 @@ export const login = async (req, res) => {
         const { passwordHash, ...userWithoutPassword } = user;
         return res.status(200).json({
             message: "Login successful",
+            token,
             user: userWithoutPassword,
         });
     } catch (error) {
@@ -139,7 +141,12 @@ export const login = async (req, res) => {
 
 export const getMe = async (req, res) => {
     try {
-        const token = req.cookies.token;
+        const authHeader = req.headers.authorization;
+        const bearerToken =
+            authHeader && authHeader.startsWith("Bearer ")
+                ? authHeader.slice(7).trim()
+                : null;
+        const token = bearerToken || req.cookies?.token;
         if (!token) {
             return res.status(401).json({ error: "Unauthorized" });
         }

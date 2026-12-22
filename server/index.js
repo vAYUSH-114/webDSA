@@ -34,7 +34,8 @@ app.use(cors({
         }
         return callback(new Error("Not allowed by CORS"));
     },
-    credentials: true
+    credentials: true,
+    allowedHeaders: ["Content-Type", "Authorization"],
 }));
 app.get("/health", (req, res) => {
     res.status(200).json({ status: "ok" });

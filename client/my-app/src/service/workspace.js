@@ -2,9 +2,45 @@ import axios from "axios";
 
 export const BASE = process.env.REACT_APP_API_URL || "http://localhost:5000";
 
+const AUTH_TOKEN_KEY = "webdsa_auth_token";
+
+export function setAuthToken(token) {
+    try {
+        if (token) localStorage.setItem(AUTH_TOKEN_KEY, token);
+    } catch {
+        // Ignore storage errors (private browsing restrictions)
+    }
+}
+
+export function getAuthToken() {
+    try {
+        return localStorage.getItem(AUTH_TOKEN_KEY);
+    } catch {
+        return null;
+    }
+}
+
+export function clearAuthToken() {
+    try {
+        localStorage.removeItem(AUTH_TOKEN_KEY);
+    } catch {
+        // Ignore storage errors
+    }
+}
+
 export const api = axios.create({
     baseURL: BASE,
     withCredentials: true,
+});
+
+// Attach Bearer token automatically so auth works even when browsers block cross-site cookies
+api.interceptors.request.use((config) => {
+    const token = getAuthToken();
+    if (token) {
+        config.headers = config.headers || {};
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
 });
 
 // ─── Workspace ────────────────────────────────────────────────────────────────
