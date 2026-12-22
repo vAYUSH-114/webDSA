@@ -1,55 +1,55 @@
-/* Trees Visualization styling */
+/* Trees BST stage styles (shared chrome comes from visualizer.css) */
 
-.trees-view {
-  max-width: 1000px;
-  margin: 40px auto;
-  padding: 24px;
-  background: rgba(30, 41, 59, 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 16px;
-  text-align: center;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+.tree-svg-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0b0e19;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 16px 8px;
+  min-height: 360px;
 }
 
 .empty-tree-placeholder {
-  height: 350px;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   color: #94a3b8;
-  font-size: 15px;
+  font-size: 14px;
+  padding: 24px;
 }
 
 .tree-svg {
   width: 100%;
-  max-width: 650px;
+  max-width: 700px;
   height: auto;
 }
 
 .tree-edge {
-  stroke: rgba(255, 255, 255, 0.15);
+  stroke: rgba(148, 163, 184, 0.3);
   stroke-width: 2.5;
-  transition: stroke 0.3s;
+  transition: stroke 0.25s ease;
 }
 
 .tree-node {
   fill: #1e293b;
-  stroke: rgba(255, 255, 255, 0.25);
+  stroke: rgba(255, 255, 255, 0.28);
   stroke-width: 2.5;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
 }
 
 .tree-node.comparing {
-  fill: #ef4444;
-  stroke: #f87171;
-  filter: drop-shadow(0 0 6px rgb(239, 68, 68));
+  fill: #e11d48;
+  stroke: #fda4af;
+  filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.75));
 }
 
 .tree-node.visited {
-  fill: #818cf8;
+  fill: #6366f1;
   stroke: #c084fc;
-  filter: drop-shadow(0 0 6px rgba(129, 140, 248, 0.6));
+  filter: drop-shadow(0 0 8px rgba(129, 140, 248, 0.75));
 }
 
 .tree-node-label {
@@ -58,65 +58,8 @@
   font-weight: 700;
 }
 
-/* Legend styling */
-.legend {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  margin-top: 24px;
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13.5px;
-  color: #94a3b8;
-}
-
-.dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 4px;
-  display: inline-block;
-  box-sizing: border-box;
-}
-
-.dot.current {
-  background-color: #1e293b;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.dot.compare {
-  background-color: #ef4444;
-  border: 1px solid #f87171;
-}
-
-.dot.done {
-  background-color: #818cf8;
-  border: 1px solid #c084fc;
-}
-
-@media (max-width: 768px) {
-  .trees-view {
-    margin: 16px 12px;
-    padding: 16px;
-    border-radius: 12px;
-  }
-
-  .empty-tree-placeholder {
-    height: 200px;
-    padding: 16px;
-    font-size: 14px;
-  }
-
-  .trees-view .control-group {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .trees-view .legend {
-    flex-wrap: wrap;
-    gap: 12px;
+@media (max-width: 640px) {
+  .tree-svg-stage {
+    min-height: 240px;
   }
 }
