@@ -122,6 +122,8 @@ export default function CodeEditor({ selectedFile, onFileLoaded, code, onChange,
                     automaticLayout: true,
                     lineNumbers: "on",
                     scrollBeyondLastLine: false,
+                    smoothScrolling: true,
+                    cursorBlinking: "smooth",
                     tabSize: 4,
                     scrollbar: {
                         alwaysConsumeMouseWheel: false,
