@@ -24,6 +24,30 @@
     flex-shrink: 0;
 }
 
+.sidebar-title-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: default;
+}
+
+.sidebar-chevron {
+    display: none;
+    font-size: 11px;
+    color: #bbb;
+}
+
+.sidebar-explorer-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
 .sidebar-title {
     font-size: 10.5px;
     font-weight: 700;
@@ -60,11 +84,35 @@
 
 @media (max-width: 768px) {
     .sidebar {
+        flex: none;
         width: 100%;
         min-width: 0;
         height: auto;
-        max-height: 220px;
+        max-height: none;
         border-right: none;
         border-bottom: 1px solid #2d2d2d;
+        overflow: visible;
+    }
+
+    .sidebar-title-toggle {
+        cursor: pointer;
+    }
+
+    .sidebar-chevron {
+        display: inline-block;
+    }
+
+    .sidebar-explorer-body {
+        overflow: visible;
+    }
+
+    .sidebar.collapsed .sidebar-explorer-body {
+        display: none;
+    }
+
+    .sidebar .explorer {
+        overflow: visible;
+        max-height: none;
+        padding: 8px 10px 12px 10px;
     }
 }

@@ -105,7 +105,8 @@ export default function CodeEditor({ selectedFile, onFileLoaded, code, onChange,
     return (
         <div className="editor">
             <Editor
-                height="100%"
+                height={isMobile ? "420px" : "100%"}
+                width="100%"
                 theme="vs-dark"
                 language={fileInfo?.language || "javascript"}
                 value={code}

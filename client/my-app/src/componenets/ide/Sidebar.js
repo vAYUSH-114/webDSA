@@ -29,6 +29,7 @@ export default function Sidebar({ selectedFile, setSelectedFile, refreshKey, tri
     // contextId: the id of the last clicked node (folder or file).
     // Used to scope "New file" / "New folder" to the right parent.
     const [contextId, setContextId] = useState(null);
+    const [explorerOpen, setExplorerOpen] = useState(true);
 
     // When the user creates from the toolbar we need to know the parentFolderId.
     // contextId could be a folder or a file; the TreeNode handles the smarter
@@ -55,9 +56,17 @@ export default function Sidebar({ selectedFile, setSelectedFile, refreshKey, tri
     }
 
     return (
-        <aside className="sidebar">
+        <aside className={`sidebar ${explorerOpen ? "open" : "collapsed"}`}>
             <div className="sidebar-titlebar">
-                <span className="sidebar-title">Explorer</span>
+                <button
+                    type="button"
+                    className="sidebar-title-toggle"
+                    onClick={() => setExplorerOpen((prev) => !prev)}
+                    aria-expanded={explorerOpen}
+                >
+                    <span className="sidebar-chevron">{explorerOpen ? "▾" : "▸"}</span>
+                    <span className="sidebar-title">Explorer</span>
+                </button>
                 <div className="sidebar-toolbar">
                     <button className="toolbar-icon-btn" title="New File" onClick={handleNewFile}>
                         {/* new-file icon */}
@@ -85,14 +94,16 @@ export default function Sidebar({ selectedFile, setSelectedFile, refreshKey, tri
                 </div>
             </div>
 
-            <Explorer
-                selectedFile={selectedFile}
-                setSelectedFile={setSelectedFile}
-                refreshKey={refreshKey}
-                contextId={contextId}
-                setContextId={setContextId}
-                triggerRefresh={triggerRefresh}
-            />
+            <div className="sidebar-explorer-body">
+                <Explorer
+                    selectedFile={selectedFile}
+                    setSelectedFile={setSelectedFile}
+                    refreshKey={refreshKey}
+                    contextId={contextId}
+                    setContextId={setContextId}
+                    triggerRefresh={triggerRefresh}
+                />
+            </div>
         </aside>
     );
 }
