@@ -115,16 +115,130 @@
     .ide-container {
         height: auto;
         min-height: calc(100vh - 70px);
+        overflow: visible;
     }
 
     .ide-main {
         flex-direction: column;
+        overflow: visible;
     }
 
     .editor {
         width: 100%;
-        height: 50vh;
+        height: 55vh;
         min-height: 320px;
+        max-height: 520px;
+    }
+
+    /* Touch-friendly native mobile code editor */
+    .mobile-editor {
+        display: flex;
+        flex-direction: column;
+        background: #1e1e1e;
+        border-bottom: 1px solid #2d2d2d;
+    }
+
+    .mobile-editor-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 12px;
+        background: #252526;
+        border-bottom: 1px solid #2d2d2d;
+        flex-shrink: 0;
+    }
+
+    .mobile-editor-lang {
+        font-size: 11.5px;
+        color: #9ca3af;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        font-weight: 600;
+    }
+
+    .mobile-editor-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .mobile-editor-btn {
+        background: #333338;
+        color: #e5e7eb;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .mobile-editor-btn.active {
+        background: rgba(99, 102, 241, 0.25);
+        border-color: rgba(129, 140, 248, 0.5);
+        color: #c7d2fe;
+    }
+
+    .mobile-editor-btn.save {
+        background: #2563eb;
+        border-color: transparent;
+        color: #ffffff;
+    }
+
+    .mobile-editor-body {
+        flex: 1;
+        display: flex;
+        min-height: 0;
+        overflow: hidden;
+        position: relative;
+        touch-action: pan-x pan-y;
+    }
+
+    .mobile-editor-gutter {
+        width: 40px;
+        flex-shrink: 0;
+        padding: 12px 6px 12px 4px;
+        background: #1a1a1a;
+        border-right: 1px solid #2d2d2d;
+        color: #6b7280;
+        font-family: 'Fira Code', 'Courier New', Courier, monospace;
+        font-size: 15px;
+        line-height: 1.55;
+        text-align: right;
+        overflow: hidden;
+        user-select: none;
+        touch-action: pan-y;
+    }
+
+    .mobile-editor-textarea {
+        flex: 1;
+        width: 100%;
+        height: 100%;
+        border: none;
+        outline: none;
+        resize: none;
+        background: #1e1e1e;
+        color: #e5e7eb;
+        padding: 12px;
+        font-family: 'Fira Code', 'Courier New', Courier, monospace;
+        font-size: 15px; /* Prevents iOS auto-zoom on focus */
+        line-height: 1.55;
+        tab-size: 4;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
+        overscroll-behavior: auto;
+    }
+
+    .mobile-editor-textarea.wrap-on {
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+    }
+
+    .mobile-editor-textarea.wrap-off {
+        white-space: pre;
+        overflow-x: auto;
     }
 
     .editor-placeholder {

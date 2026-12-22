@@ -1,28 +1,33 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Editor from "@monaco-editor/react";
 import { getFileDetails } from "../../service/workspace";
 
 /**
- * CodeEditor Component housing the Monaco Editor.
- * Watches the selectedFile prop to fetch and render content dynamically.
- * Fully controls Monaco Editor content using local state.
- * 
- * @param {Object} props
- * @param {string|number|null} props.selectedFile The ID of the currently selected file.
- * @param {Function} props.onFileLoaded Callback triggered when the active file details resolve.
+ * CodeEditor Component housing the Monaco Editor on desktop
+ * and a touch-friendly native code editor on mobile screens.
  */
 export default function CodeEditor({ selectedFile, onFileLoaded, code, onChange, onSave }) {
-    // useState Hook: Stores metadata about the file (like name, language, extension).
-    // This allows Monaco to configure dynamic syntax highlighting based on files' standard languages.
     const [fileInfo, setFileInfo] = useState(null);
-    
-    // useState Hook: Manages API request loader visibility.
     const [loading, setLoading] = useState(false);
-    
-    // useState Hook: Captures API failure states to display clean error UI.
     const [error, setError] = useState(null);
+    const [isMobile, setIsMobile] = useState(() =>
+        typeof window !== "undefined" ? window.innerWidth <= 768 : false
+    );
+    const [wordWrap, setWordWrap] = useState(false);
+    const [saveStatus, setSaveStatus] = useState("");
+    const lineNumbersRef = useRef(null);
+    const textareaRef = useRef(null);
 
-    // Ctrl+S Key listener to trigger save
+    // Track viewport width to switch between native mobile editor and Monaco
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= 768);
+        };
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
+
+    // Ctrl+S / Cmd+S shortcut to save
     useEffect(() => {
         const handleKeyDown = (e) => {
             if ((e.ctrlKey || e.metaKey) && e.key === 's') {
@@ -34,8 +39,7 @@ export default function CodeEditor({ selectedFile, onFileLoaded, code, onChange,
         return () => window.removeEventListener("keydown", handleKeyDown);
     }, [onSave]);
 
-    // useEffect Hook: Watches updates to selectedFile. 
-    // Triggers and resolves a call to GET /file/:id every time another file is clicked in the explorer.
+    // Fetch file content whenever selectedFile changes
     useEffect(() => {
         if (!selectedFile) {
             setFileInfo(null);
@@ -50,14 +54,12 @@ export default function CodeEditor({ selectedFile, onFileLoaded, code, onChange,
             try {
                 setLoading(true);
                 setError(null);
-                // Clear active status on load start to avoid layout mismatches
                 if (onFileLoaded) onFileLoaded(null);
-                
+
                 const fileData = await getFileDetails(selectedFile);
                 if (isMounted) {
                     setFileInfo(fileData);
                     onChange(fileData.content || "");
-                    // Notify upper container of successful retrieval
                     if (onFileLoaded) onFileLoaded(fileData);
                 }
             } catch (err) {
@@ -75,13 +77,41 @@ export default function CodeEditor({ selectedFile, onFileLoaded, code, onChange,
 
         fetchFileContent();
 
-        // Cleanup: avoids race conditions or updates to unmounted components during fast folder navigation
         return () => {
             isMounted = false;
         };
     }, [selectedFile, onFileLoaded, onChange]);
 
-    // Handle initial loading states
+    const handleMobileSave = async () => {
+        if (!onSave) return;
+        setSaveStatus("Saving...");
+        await onSave();
+        setSaveStatus("Saved");
+        setTimeout(() => setSaveStatus(""), 1500);
+    };
+
+    const handleMobileScroll = (e) => {
+        if (lineNumbersRef.current) {
+            lineNumbersRef.current.scrollTop = e.target.scrollTop;
+        }
+    };
+
+    const handleMobileTab = (e) => {
+        if (e.key === "Tab") {
+            e.preventDefault();
+            const el = e.target;
+            const start = el.selectionStart;
+            const end = el.selectionEnd;
+            const next = code.substring(0, start) + "    " + code.substring(end);
+            onChange(next);
+            requestAnimationFrame(() => {
+                if (textareaRef.current) {
+                    textareaRef.current.selectionStart = textareaRef.current.selectionEnd = start + 4;
+                }
+            });
+        }
+    };
+
     if (loading) {
         return (
             <div className="editor-placeholder">
@@ -90,7 +120,6 @@ export default function CodeEditor({ selectedFile, onFileLoaded, code, onChange,
         );
     }
 
-    // Handle backend retrieval errors gracefully
     if (error) {
         return (
             <div className="editor-placeholder error">
@@ -99,7 +128,6 @@ export default function CodeEditor({ selectedFile, onFileLoaded, code, onChange,
         );
     }
 
-    // Handle first load state when no files are selected yet
     if (!selectedFile) {
         return (
             <div className="editor-placeholder">
@@ -108,10 +136,62 @@ export default function CodeEditor({ selectedFile, onFileLoaded, code, onChange,
         );
     }
 
-    // Handle Editor value synchronization callback
-    const handleEditorChange = (value) => {
-        onChange(value || "");
-    };
+    if (isMobile) {
+        const lineCount = Math.max(1, (code || "").split("\n").length);
+        const lines = Array.from({ length: lineCount }, (_, idx) => idx + 1);
+
+        return (
+            <div className="editor mobile-editor">
+                <div className="mobile-editor-toolbar">
+                    <span className="mobile-editor-lang">
+                        {fileInfo?.language || "code"} · {lineCount} lines
+                    </span>
+                    <div className="mobile-editor-actions">
+                        <button
+                            type="button"
+                            className={`mobile-editor-btn ${wordWrap ? "active" : ""}`}
+                            onClick={() => setWordWrap((w) => !w)}
+                        >
+                            {wordWrap ? "Wrap: On" : "Wrap: Off"}
+                        </button>
+                        <button
+                            type="button"
+                            className="mobile-editor-btn save"
+                            onClick={handleMobileSave}
+                        >
+                            {saveStatus || "Save"}
+                        </button>
+                    </div>
+                </div>
+                <div className="mobile-editor-body">
+                    {!wordWrap && (
+                        <div
+                            className="mobile-editor-gutter"
+                            ref={lineNumbersRef}
+                            aria-hidden="true"
+                        >
+                            {lines.map((n) => (
+                                <div key={n}>{n}</div>
+                            ))}
+                        </div>
+                    )}
+                    <textarea
+                        ref={textareaRef}
+                        className={`mobile-editor-textarea ${wordWrap ? "wrap-on" : "wrap-off"}`}
+                        value={code}
+                        onChange={(e) => onChange(e.target.value)}
+                        onScroll={handleMobileScroll}
+                        onKeyDown={handleMobileTab}
+                        autoCapitalize="off"
+                        autoCorrect="off"
+                        autoComplete="off"
+                        spellCheck={false}
+                        placeholder="Write your code here..."
+                    />
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="editor">
@@ -120,11 +200,11 @@ export default function CodeEditor({ selectedFile, onFileLoaded, code, onChange,
                 theme="vs-dark"
                 language={fileInfo?.language || "javascript"}
                 value={code}
-                onChange={handleEditorChange}
+                onChange={(value) => onChange(value || "")}
                 loading={<div className="editor-placeholder">Initiating Editor Engine...</div>}
                 options={{
                     fontSize: 14,
-                    minimap: { enabled: typeof window !== "undefined" ? window.innerWidth > 768 : true },
+                    minimap: { enabled: true },
                     automaticLayout: true,
                     lineNumbers: "on",
                     scrollBeyondLastLine: false,
