@@ -15,6 +15,7 @@ import { filesRouter } from "./src/routes/files.routes.js";
 import runRouter from "./src/routes/run.routes.js";
 import { aiReviewerRouter } from './src/routes/ai.routes.js'
 import { commentRoutes } from "./src/routes/comment.route.js";
+import { profileUpdateRouter } from "./src/routes/profile.update.routes.js";
 
 const allowedOrigins = [
     "http://localhost:3000",
@@ -60,6 +61,7 @@ app.use("/file", filesRouter);
 app.use("/run", runRouter);
 app.use("/ai", aiReviewerRouter);
 app.use("/comments", commentRoutes);
+app.use("/edit", profileUpdateRouter);
 
 app.listen(port, () => {
     console.log(`running on port ${port}`);

@@ -145,3 +145,9 @@ export function getTempRegistrationData() {
 export function clearTempRegistrationData() {
     tempRegistrationData = null;
 }
+
+export async function editProfile(updatedData) {
+    const { data } = await api.patch("/edit", updatedData);
+    if (data.success) return data.user;
+    throw new Error(data.message || data.error || "Could not update profile.");
+}

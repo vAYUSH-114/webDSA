@@ -11,6 +11,7 @@ import Ide from './pages/Ide.js';
 import ProtectedRoute from './middleware/authenticate.js';
 import { RenderSheet } from './pages/chainSheet.js';
 import { OtpComponent } from './componenets/otp.js';
+import EditProfile from './pages/editProfile.js';
 export default function App() {
   return (
     <>
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="/learn" element={<RenderContent />} />
         <Route path="/ide" element={<ProtectedRoute><Ide /></ProtectedRoute>} />
         <Route path="/chainSheet" element={<ProtectedRoute><RenderSheet /></ProtectedRoute>} />
+        <Route path="/edit-profile" element={<ProtectedRoute><EditProfile /></ProtectedRoute>} />
       </Routes>
     </>
   );
