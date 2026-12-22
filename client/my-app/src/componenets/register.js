@@ -20,7 +20,7 @@ export default function Register({ toggleMode, onSubmit }) {
             const payload = { name, email, password };
             setTempRegistrationData(payload);
 
-            const response = await api.post('/api/user/exist', { email });
+            const response = await api.post('/api/user/exist', { email }, { timeout: 15000 });
             const data = response.data;
 
             setMessage(data.message || 'OTP sent successfully! Redirecting to OTP verification...');
