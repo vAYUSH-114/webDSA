@@ -219,6 +219,9 @@
 
 .graph-svg {
   background-color: transparent;
+  width: 100%;
+  max-width: 650px;
+  height: auto;
 }
 
 .edge {
@@ -253,4 +256,54 @@
 
 .node-group {
   cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .graphs-view {
+    margin: 16px 12px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .tab-header {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .tab-btn {
+    width: 100%;
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+
+  .panel-controls {
+    padding: 14px;
+  }
+
+  .panel-controls h2 {
+    font-size: 18px;
+  }
+
+  .btn-row {
+    flex-wrap: wrap;
+  }
+
+  .btn-row .btn {
+    flex: 1 1 auto;
+  }
+
+  .grid-board {
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  .grid-node {
+    width: 16px;
+    height: 16px;
+  }
+
+  .svg-container {
+    padding: 14px 8px;
+  }
 }

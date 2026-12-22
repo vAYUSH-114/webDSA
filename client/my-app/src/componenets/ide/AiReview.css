@@ -135,3 +135,20 @@
 @keyframes ai-spin {
     to { transform: rotate(360deg); }
 }
+
+@media (max-width: 768px) {
+    .ai-review-panel {
+        height: auto !important;
+        min-height: 180px;
+        max-height: 400px;
+    }
+
+    .ai-review-body {
+        padding: 12px 14px;
+    }
+
+    .ai-review-complexity-row {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+}

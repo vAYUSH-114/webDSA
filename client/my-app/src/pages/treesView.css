@@ -23,6 +23,8 @@
 
 .tree-svg {
   width: 100%;
+  max-width: 650px;
+  height: auto;
 }
 
 .tree-edge {
@@ -93,4 +95,28 @@
 .dot.done {
   background-color: #818cf8;
   border: 1px solid #c084fc;
+}
+
+@media (max-width: 768px) {
+  .trees-view {
+    margin: 16px 12px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .empty-tree-placeholder {
+    height: 200px;
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .trees-view .control-group {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .trees-view .legend {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 }

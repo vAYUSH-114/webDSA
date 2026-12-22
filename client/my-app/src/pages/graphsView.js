@@ -334,7 +334,7 @@ export default function GraphsView() {
           </div>
 
           <div className="svg-container">
-            <svg width="650" height="300" className="graph-svg">
+            <svg viewBox="0 0 650 300" className="graph-svg">
               {/* Render connector Edges */}
               {graphEdges.map((edge, idx) => {
                 const sNode = graphNodes.find(n => n.id === edge.source);

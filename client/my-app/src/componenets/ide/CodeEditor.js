@@ -124,7 +124,7 @@ export default function CodeEditor({ selectedFile, onFileLoaded, code, onChange,
                 loading={<div className="editor-placeholder">Initiating Editor Engine...</div>}
                 options={{
                     fontSize: 14,
-                    minimap: { enabled: true },
+                    minimap: { enabled: typeof window !== "undefined" ? window.innerWidth > 768 : true },
                     automaticLayout: true,
                     lineNumbers: "on",
                     scrollBeyondLastLine: false,

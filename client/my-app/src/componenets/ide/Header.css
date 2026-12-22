@@ -95,3 +95,43 @@
     color:white;
 
 }
+
+@media (max-width: 768px) {
+    .ide-header {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .header-left,
+    .header-right {
+        gap: 6px;
+    }
+
+    .header-center {
+        order: 3;
+        width: 100%;
+        flex: none;
+        justify-content: flex-start;
+    }
+
+    .current-file {
+        font-size: 13px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 100%;
+    }
+
+    .language-indicator {
+        display: none;
+    }
+
+    .run-btn,
+    .submit-btn {
+        padding: 7px 12px;
+        font-size: 13px;
+        margin-left: 0;
+    }
+}

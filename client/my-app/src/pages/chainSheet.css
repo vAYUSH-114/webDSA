@@ -555,3 +555,106 @@
 .comment-reply-input-box button:hover {
     background: #818cf8;
 }
+
+/* ─── Mobile Responsive ChainSheet ────────────────────────────────────── */
+@media (max-width: 640px) {
+    .sheet-container {
+        padding: 32px 12px 64px 12px;
+    }
+
+    .sheet-header {
+        margin-bottom: 30px;
+    }
+
+    .sheet-header h1 {
+        font-size: 28px;
+    }
+
+    .sheet-sections-wrapper {
+        gap: 28px;
+    }
+
+    .sheet-topic-section {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .sheet-topic-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .sheet-progress-block {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .sheet-progressbar-bg {
+        flex: 1;
+        max-width: 160px;
+    }
+
+    .sheet-question-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .sheet-question-left {
+        width: 100%;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .q-status-checkbox {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .q-link {
+        word-break: break-word;
+    }
+
+    .sheet-question-right {
+        width: 100%;
+        justify-content: space-between;
+        padding-left: 24px;
+    }
+
+    .sheet-note-expansion {
+        padding: 0 12px 12px 12px;
+    }
+
+    .comments-board {
+        padding: 14px 12px;
+    }
+
+    .comments-form,
+    .comment-edit-row,
+    .comment-reply-input-box {
+        flex-direction: column;
+        margin-left: 0;
+    }
+
+    .comments-form button,
+    .comment-edit-row button,
+    .comment-reply-input-box button {
+        padding: 10px 14px;
+        width: 100%;
+    }
+
+    .comment-thread-block {
+        padding-left: 10px;
+    }
+
+    .comment-reply-card {
+        margin-left: 8px;
+    }
+
+    .comment-card-header {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+}

@@ -11,11 +11,20 @@ export default function Navbar() {
     const navigate = useNavigate();
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [showUserProfile, setShowUserProfile] = useState(false);
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+    const closeAllMenus = () => {
+        setDropdownOpen(false);
+        setShowUserProfile(false);
+        setMobileMenuOpen(false);
+    };
+
     const handleLogout = async () => {
         try {
             await api.post("/api/user/logout");
             setUser(null); // clear user context
             setAuthUser(null);
+            closeAllMenus();
             navigate("/login");
         } catch (e) {
             console.error(e);
@@ -26,14 +35,15 @@ export default function Navbar() {
         <nav className="navbar">
             <div className="navbar-container">
                 <div className="navbar-brand">
-                    <Link to="/" className="navbar-logo" onClick={() => setDropdownOpen(false)}>DSA-VISUALIZER</Link>
+                    <Link to="/" className="navbar-logo" onClick={closeAllMenus}>DSA-VISUALIZER</Link>
                 </div>
 
-                <div className="navbar-menu-container">
+                <div className={`navbar-menu-container ${mobileMenuOpen ? 'mobile-open' : ''}`}>
                     <div className="navbar-dropdown">
                         <button
                             className="dropdown-trigger"
                             onClick={() => setDropdownOpen(!dropdownOpen)}
+                            aria-expanded={dropdownOpen}
                         >
                             Visualizers
                             <svg
@@ -49,22 +59,22 @@ export default function Navbar() {
                         {dropdownOpen && (
                             <ul className="dropdown-menu">
                                 <li>
-                                    <Link to="/trees" className="dropdown-link" onClick={() => setDropdownOpen(false)}>
+                                    <Link to="/trees" className="dropdown-link" onClick={closeAllMenus}>
                                         Trees
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link to="/graphs" className="dropdown-link" onClick={() => setDropdownOpen(false)}>
+                                    <Link to="/graphs" className="dropdown-link" onClick={closeAllMenus}>
                                         Graphs
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link to="/sorting" className="dropdown-link" onClick={() => setDropdownOpen(false)}>
+                                    <Link to="/sorting" className="dropdown-link" onClick={closeAllMenus}>
                                         Sorting
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link to="/learn" className="dropdown-link" onClick={() => setDropdownOpen(false)}>
+                                    <Link to="/learn" className="dropdown-link" onClick={closeAllMenus}>
                                         Learn DSA
                                     </Link>
                                 </li>
@@ -73,15 +83,15 @@ export default function Navbar() {
                     </div>
                     <div className='fetures'>
                         <li>
-                            <Link to="/dashboard" className="dropdown-link">
+                            <Link to="/dashboard" className="dropdown-link" onClick={closeAllMenus}>
                                 Dashboard
                             </Link>
                         </li>
                         {user && <>
-                            <Link to="/ide" className="dropdown-link">
+                            <Link to="/ide" className="dropdown-link" onClick={closeAllMenus}>
                                 IDE
                             </Link>
-                            <Link to="/chainSheet" className="dropdown-link">
+                            <Link to="/chainSheet" className="dropdown-link" onClick={closeAllMenus}>
                                 ChainSheet
                             </Link>
                         </>}
@@ -91,7 +101,7 @@ export default function Navbar() {
                 <div className="navbar-actions">
                     {user ? (
                         <div className="navbar-user-profile">
-                            <Link onClick={() => setShowUserProfile(!showUserProfile)} className="navbar-username">{(user.name || user.email || "U").charAt(0).toUpperCase()}</Link>
+                            <Link onClick={() => { setShowUserProfile(!showUserProfile); setMobileMenuOpen(false); }} className="navbar-username">{(user.name || user.email || "U").charAt(0).toUpperCase()}</Link>
                             <div className="navbar-user-profile-dropdown">
                                 {showUserProfile && (
                                     <div className="dropdown-menu user-profile-menu">
@@ -102,12 +112,12 @@ export default function Navbar() {
                                         <div className="dropdown-divider"></div>
                                         <ul>
                                             <li>
-                                                <Link to="/edit-profile" className="dropdown-link" onClick={() => setShowUserProfile(false)}>
+                                                <Link to="/edit-profile" className="dropdown-link" onClick={closeAllMenus}>
                                                     Edit Profile
                                                 </Link>
                                             </li>
                                             <li>
-                                                <Link onClick={() => { handleLogout(); setShowUserProfile(false); }} className="dropdown-link dropdown-logout-link">
+                                                <Link onClick={handleLogout} className="dropdown-link dropdown-logout-link">
                                                     Logout
                                                 </Link>
                                             </li>
@@ -118,9 +128,19 @@ export default function Navbar() {
                         </div>
                     ) : (
                         <div className="navbar-auth-buttons">
-                            <Link to="/login" className="btn-nav btn-login-nav" onClick={() => setDropdownOpen(false)}>Login</Link>
+                            <Link to="/login" className="btn-nav btn-login-nav" onClick={closeAllMenus}>Login</Link>
                         </div>
                     )}
+
+                    <button
+                        type="button"
+                        className="mobile-menu-toggle"
+                        aria-label="Toggle navigation menu"
+                        aria-expanded={mobileMenuOpen}
+                        onClick={() => { setMobileMenuOpen(!mobileMenuOpen); setShowUserProfile(false); }}
+                    >
+                        {mobileMenuOpen ? '✕' : '☰'}
+                    </button>
                 </div>
             </div>
         </nav>

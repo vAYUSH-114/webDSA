@@ -242,7 +242,7 @@ export default function TreesView() {
             <p>Tree is empty. Insert a numeric value above to start constructing your Binary Search Tree (BST).</p>
           </div>
         ) : (
-          <svg width="650" height="350" className="tree-svg">
+          <svg viewBox="0 0 650 350" className="tree-svg">
             {/* Draw Edges */}
             {edgesList.map((edge) => (
               <line 
